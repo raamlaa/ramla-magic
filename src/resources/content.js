@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Logo } from "@once-ui-system/core";
 
 const person = {
@@ -18,7 +19,7 @@ const person = {
 
 const newsletter = {
   display: false,
-  title: <>Subscribe to {person.firstName}'s Newsletter</>,
+  title: <>Subscribe to {person.firstName}’s Newsletter</>,
   description: (
     <>
       Notes on building things, AI experiments and the creator economy.
@@ -125,12 +126,12 @@ const about = {
           building software for creators.
         </p>
         <p>
-          I've worked on both sides of the screen. Researching videos, writing scripts, designing
+          I’ve worked on both sides of the screen. Researching videos, writing scripts, designing
           experiences, building AI experiments and figuring out how to turn messy workflows into
           actual products.
         </p>
         <p>
-          These days, I'm based in Dubai, leading tech at 8Flamez and building KLIBBR.
+          These days, I’m based in Dubai, leading tech at 8Flamez and building KLIBBR.
         </p>
         <p>I still spend a lot of my free time making things just to see if I can.</p>
       </>
@@ -158,12 +159,12 @@ const about = {
             tech side of new ventures.
           </>,
           <>
-            Lead product development for <a href="/work/klibbr">KLIBBR</a>, a platform for the
+            Lead product development for <Link href="/work/klibbr">KLIBBR</Link>, a platform for the
             short-form video editors behind creator content.
           </>,
           <>
             Mapped how work actually moves through the agency, from first lead to invoice, and
-            started turning it into one connected system (<a href="/work/8flamez-os">8Flamez OS</a>).
+            started turning it into one connected system (<Link href="/work/8flamez-os">8Flamez OS</Link>).
           </>,
           <>
             Sit between technical, creative and business teams, and test where AI-assisted
@@ -215,8 +216,8 @@ const about = {
         achievements: [
           <>
             Designed and developed features for{" "}
-            <a href="/work/content-factory">Content Factory</a>, TAWA's platform for content
-            creators: the UGC Creator Toolbox, the platform's first AI-powered Media Kit, and the
+            <Link href="/work/content-factory">Content Factory</Link>, TAWA’s platform for content
+            creators: the UGC Creator Toolbox, the platform’s first AI-powered Media Kit, and the
             Highlighted Creators module.
           </>,
           <>
@@ -239,7 +240,7 @@ const about = {
             and captions, and turning raw ideas, scripts and footage into platform-native videos.
           </>,
           <>
-            Ran the editorial flow from idea to publish while keeping everything in the creator's
+            Ran the editorial flow from idea to publish while keeping everything in the creator’s
             own voice.
           </>,
         ],
@@ -268,7 +269,7 @@ const about = {
       {
         company: (
           <a href="https://www.youtube.com/@aburob" target="_blank" rel="noopener noreferrer">
-            Aburob's Productions
+            Aburob’s Productions
           </a>
         ),
         timeframe: "07/2024 - 08/2024",
@@ -327,7 +328,7 @@ const about = {
             around copyright challenges.
           </>,
           <>
-            Rebranded the platform's visual identity and produced multimedia content promoting
+            Rebranded the platform’s visual identity and produced multimedia content promoting
             Tunisian e-sports talent.
           </>,
         ],
@@ -341,7 +342,7 @@ const about = {
       {
         name: "University of Tunis El Manar",
         description: (
-          <>Bachelor's degree in Computer Engineering · Faculty of Sciences of Tunis · 2021–2024</>
+          <>Bachelor’s degree in Computer Engineering · Faculty of Sciences of Tunis · 2021–2024</>
         ),
       },
     ],

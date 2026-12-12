@@ -33,14 +33,17 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   const [error, setError] = useState<string | undefined>(undefined);
   const [loading, setLoading] = useState(isPasswordRequired);
 
-  useEffect(() => {
+  // Reset the auth state when the route changes (adjusting state during render).
+  const [checkedPath, setCheckedPath] = useState(pathname);
+  if (checkedPath !== pathname) {
+    setCheckedPath(pathname);
     setIsAuthenticated(false);
-    if (!isPasswordRequired) {
-      setLoading(false);
-      return;
-    }
+    setLoading(isPasswordRequired);
+  }
+
+  useEffect(() => {
+    if (!isPasswordRequired) return;
     let cancelled = false;
-    setLoading(true);
     fetch("/api/check-auth")
       .then((response) => {
         if (!cancelled && response.ok) setIsAuthenticated(true);
