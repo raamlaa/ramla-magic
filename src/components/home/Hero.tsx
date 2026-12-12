@@ -13,7 +13,7 @@ const ParticlePortrait = dynamic(() => import("./ParticlePortrait"), {
   loading: () => <div className="rz-portrait" aria-hidden="true" />,
 });
 
-type Formation = "sphere" | "torus" | "wave" | "helix";
+type Formation = "portrait" | "sphere" | "torus" | "wave" | "helix";
 
 export function Hero() {
   const [formation, setFormation] = useState<Formation | null>(null);
@@ -25,7 +25,7 @@ export function Hero() {
   const hint = reduced
     ? "[ still image · motion is reduced ]"
     : formation
-      ? `[ ${formation} · reassembling ]`
+      ? `[ ${formation} · signing again ]`
       : touch
         ? "[ drag across · tap to experiment ]"
         : "[ move your cursor · click to experiment ]";
@@ -83,7 +83,7 @@ export function Hero() {
         <div className="rz-hero__visual">
           <ParticlePortrait
             src={person.avatar}
-            alt={`Particle portrait of ${person.name}`}
+            alt={`A portrait of ${person.name}`}
             className="rz-portrait"
             onFormationChange={onFormationChange}
           />

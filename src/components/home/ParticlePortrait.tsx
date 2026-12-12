@@ -2,23 +2,30 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { LOGO_POINTS, LOGO_STROKE } from "@/components/site/logoPath";
+
 /**
- * An interactive point-cloud portrait.
+ * An interactive point cloud that rests as Ramla's R logo.
  *
- * The photo is sampled once into a few thousand points: brighter pixels get more
- * points and sit closer to the viewer, so the face keeps its shape in depth.
- * Each point is a damped spring pulled toward a target. The pointer pushes
- * nearby points away, a click swaps every target for a geometric formation,
- * and a few seconds later the targets switch back to the portrait.
+ * On load the R is traced along its neon tube, in one continuous line. The photo is also
+ * sampled into the same points (brighter pixels get more points and sit closer
+ * to the viewer), so a click can turn the R into the portrait, and later
+ * clicks into geometric shapes. Each point is a damped spring pulled toward a
+ * target; the pointer pushes nearby points away. A few seconds after a click
+ * the R is signed again.
  *
  * Canvas 2D, no dependencies. Rendering pauses offscreen and in hidden tabs,
  * the point count adapts to the device and to measured frame time, and reduced
  * motion gets a single still frame.
  */
 
-type Formation = "sphere" | "torus" | "wave" | "helix";
-const FORMATIONS: Formation[] = ["sphere", "torus", "wave", "helix"];
+export type Formation = "portrait" | "sphere" | "torus" | "wave" | "helix";
+const FORMATIONS: Formation[] = ["portrait", "sphere", "torus", "wave", "helix"];
 const HOLD_MS = 3200;
+const PORTRAIT_HOLD_MS = 4500;
+// Seconds the pen takes to write the R, on load and when it returns.
+const SIGN_S = 1.8;
+const RESIGN_S = 1.2;
 
 type Props = {
   src: string;
@@ -49,6 +56,10 @@ type Cloud = {
   hx: Float32Array; // home (portrait) position
   hy: Float32Array;
   hz: Float32Array;
+  ix: Float32Array; // portrait (photo) position
+  iy: Float32Array;
+  iz: Float32Array;
+  order: Float32Array; // 0–1: how far along the pen path the point's home is
   px: Float32Array; // current position
   py: Float32Array;
   pz: Float32Array;
@@ -60,6 +71,7 @@ type Cloud = {
   tz: Float32Array;
   phase: Float32Array;
   delay: Float32Array;
+  fdelay: Float32Array; // seconds before a point leaves for its formation target
   size: Float32Array;
   bucket: Uint8Array;
   buckets: Uint32Array[];
@@ -161,6 +173,10 @@ function sampleImage(img: HTMLImageElement, target: number): Cloud | null {
     hx: new Float32Array(count),
     hy: new Float32Array(count),
     hz: new Float32Array(count),
+    ix: new Float32Array(count),
+    iy: new Float32Array(count),
+    iz: new Float32Array(count),
+    order: new Float32Array(count),
     px: new Float32Array(count),
     py: new Float32Array(count),
     pz: new Float32Array(count),
@@ -172,6 +188,7 @@ function sampleImage(img: HTMLImageElement, target: number): Cloud | null {
     tz: new Float32Array(count),
     phase: new Float32Array(count),
     delay: new Float32Array(count),
+    fdelay: new Float32Array(count),
     size: new Float32Array(count),
     bucket: new Uint8Array(count),
     buckets: [],
@@ -183,10 +200,10 @@ function sampleImage(img: HTMLImageElement, target: number): Cloud | null {
     const x = (c.x - 0.5) * 2 * aspect;
     const y = (c.y - 0.5) * 2;
     const z = (c.l - 0.45) * 0.55 + (rand() - 0.5) * 0.04;
-    cloud.hx[i] = x;
-    cloud.hy[i] = y;
-    cloud.hz[i] = z;
-    // Start scattered on a wide shell so the portrait assembles on load.
+    cloud.ix[i] = x;
+    cloud.iy[i] = y;
+    cloud.iz[i] = z;
+    // Start scattered on a wide shell; the pen gathers them on load.
     const theta = rand() * Math.PI * 2;
     const phi = Math.acos(2 * rand() - 1);
     const radius = 2.2 + rand() * 1.4;
@@ -201,17 +218,81 @@ function sampleImage(img: HTMLImageElement, target: number): Cloud | null {
     bucketLists[bucket].push(i);
   }
   cloud.buckets = bucketLists.map((list) => Uint32Array.from(list));
+  placeSignature(cloud);
   return cloud;
+}
+
+// Formation space: the logo (1024 px image units) centred and scaled to about 1.6 tall.
+const LOGO_CX = 505;
+const LOGO_CY = 500;
+const LOGO_SCALE = 1.62 / 620;
+
+type SignaturePath = { x: Float32Array; y: Float32Array; s: Float32Array; total: number };
+let signaturePath: SignaturePath | null = null;
+
+/** The logo's tube centreline in formation space, with cumulative arc length. */
+function getSignaturePath(): SignaturePath {
+  if (signaturePath) return signaturePath;
+  const n = LOGO_POINTS.length;
+  const x = new Float32Array(n);
+  const y = new Float32Array(n);
+  const s = new Float32Array(n);
+  let acc = 0;
+  for (let i = 0; i < n; i++) {
+    x[i] = (LOGO_POINTS[i][0] - LOGO_CX) * LOGO_SCALE;
+    y[i] = (LOGO_POINTS[i][1] - LOGO_CY) * LOGO_SCALE;
+    if (i) acc += Math.hypot(x[i] - x[i - 1], y[i] - y[i - 1]);
+    s[i] = acc;
+  }
+  signaturePath = { x, y, s, total: acc };
+  return signaturePath;
+}
+
+/** Makes the logo every point's home, ordered by how far along the tube it sits. */
+function placeSignature(cloud: Cloud) {
+  const path = getSignaturePath();
+  const n = cloud.count;
+  const last = path.s.length - 1;
+  let j = 0;
+  for (let i = 0; i < n; i++) {
+    const jitter = (cloud.phase[i] / (Math.PI * 2) - 0.5) * 0.8;
+    const target = ((i + 0.5 + jitter) / n) * path.total;
+    while (j < last && path.s[j + 1] < target) j++;
+    const a = Math.max(0, Math.min(last - 1, j));
+    const span = path.s[a + 1] - path.s[a];
+    const f = span > 0 ? Math.max(0, Math.min(1, (target - path.s[a]) / span)) : 0;
+    const x = path.x[a] + (path.x[a + 1] - path.x[a]) * f;
+    const y = path.y[a] + (path.y[a + 1] - path.y[a]) * f;
+    const dx = path.x[a + 1] - path.x[a];
+    const dy = path.y[a + 1] - path.y[a];
+    const len = Math.sqrt(dx * dx + dy * dy) || 1;
+    // Spread across the tube, denser in the middle so it reads like a lit neon line.
+    const width = ((LOGO_STROKE * LOGO_SCALE) / 2) * 1.1;
+    const k = cloud.phase[i] * 3.7;
+    const across = (cloud.delay[i] + (k - Math.floor(k)) - 1) * width;
+    cloud.hx[i] = x + (-dy / len) * across;
+    cloud.hy[i] = y + (dx / len) * across;
+    cloud.hz[i] = (cloud.delay[i] - 0.5) * 0.04;
+    cloud.order[i] = target / path.total;
+  }
 }
 
 function setFormation(cloud: Cloud, formation: Formation) {
   const n = cloud.count;
+  if (formation === "portrait") {
+    cloud.tx.set(cloud.ix);
+    cloud.ty.set(cloud.iy);
+    cloud.tz.set(cloud.iz);
+    for (let i = 0; i < n; i++) cloud.fdelay[i] = cloud.delay[i] * 0.45;
+    return;
+  }
   const golden = Math.PI * (3 - Math.sqrt(5));
   for (let i = 0; i < n; i++) {
     const u = i / n;
     let x = 0;
     let y = 0;
     let z = 0;
+    cloud.fdelay[i] = cloud.delay[i] * 0.35;
     if (formation === "sphere") {
       const yy = 1 - u * 2;
       const r = Math.sqrt(1 - yy * yy);
@@ -256,6 +337,7 @@ export default function ParticlePortrait({ src, alt, className, onFormationChang
     formationIndex: 0,
     formationStart: 0,
     releaseAt: 0,
+    returnStart: -Infinity,
     trigger: (() => {}) as () => void,
   });
   const [failed, setFailed] = useState(false);
@@ -333,6 +415,7 @@ export default function ParticlePortrait({ src, alt, className, onFormationChang
       // Release the formation after the hold time.
       if (s.formation && now > s.releaseAt) {
         s.formation = null;
+        s.returnStart = now;
         callbacks.current.onFormationChange?.(null);
       }
 
@@ -347,16 +430,18 @@ export default function ParticlePortrait({ src, alt, className, onFormationChang
       tilt.x += (targetTiltX - tilt.x) * 0.06;
       tilt.y += (targetTiltY - tilt.y) * 0.06;
       // A formation slowly spins; the portrait only sways.
-      const spin = s.formation ? (now - s.formationStart) / 1000 * 0.6 : 0;
+      // Geometric formations slowly spin; the R and the portrait face the viewer.
+      const spin = s.formation && s.formation !== "portrait" ? ((now - s.formationStart) / 1000) * 0.6 : 0;
       const ry = tilt.y + spin;
       const cosY = Math.cos(ry);
       const sinY = Math.sin(ry);
       const cosX = Math.cos(tilt.x);
       const sinX = Math.sin(tilt.x);
 
-      const assembling = Math.min(1, t / 1.6);
       const inFormation = s.formation !== null;
       const formationAge = (now - s.formationStart) / 1000;
+      const returnAge = (now - s.returnStart) / 1000;
+      const resigning = returnAge < RESIGN_S + 0.6;
       const radius = Math.min(width, height) * 0.16;
       const radius2 = radius * radius;
 
@@ -374,8 +459,10 @@ export default function ParticlePortrait({ src, alt, className, onFormationChang
             let gx: number;
             let gy: number;
             let gz: number;
-            const staggered = inFormation && formationAge > c.delay[i] * 0.35;
-            if (staggered) {
+            const staggered = inFormation && formationAge > c.fdelay[i];
+            // After a formation, points stay put until the pen reaches their spot.
+            const waiting = !inFormation && resigning && returnAge < c.order[i] * RESIGN_S;
+            if (staggered || waiting) {
               gx = c.tx[i];
               gy = c.ty[i];
               gz = c.tz[i];
@@ -385,8 +472,18 @@ export default function ParticlePortrait({ src, alt, className, onFormationChang
               gy = c.hy[i] + breath * 0.6;
               gz = c.hz[i] + breath;
             }
-            const entering = t < 2 && c.delay[i] * 0.6 > assembling;
-            const k1 = entering ? 0 : staggered ? 0.028 : 0.05;
+            // On load the pen writes the R: a point waits until the pen reaches it.
+            const writing = t < SIGN_S + 1;
+            const entering = writing && c.order[i] * SIGN_S + 0.2 > t;
+            const k1 = entering
+              ? 0
+              : staggered
+                ? s.formation === "portrait"
+                  ? 0.045
+                  : 0.028
+                : writing || resigning
+                  ? 0.07
+                  : 0.05;
             c.vx[i] = (c.vx[i] + (gx - c.px[i]) * k1) * 0.86;
             c.vy[i] = (c.vy[i] + (gy - c.py[i]) * k1) * 0.86;
             c.vz[i] = (c.vz[i] + (gz - c.pz[i]) * k1) * 0.86;
@@ -479,7 +576,7 @@ export default function ParticlePortrait({ src, alt, className, onFormationChang
       setFormation(cloud, formation);
       s.formation = formation;
       s.formationStart = performance.now();
-      s.releaseAt = s.formationStart + HOLD_MS;
+      s.releaseAt = s.formationStart + (formation === "portrait" ? PORTRAIT_HOLD_MS : HOLD_MS);
       callbacks.current.onFormationChange?.(formation);
       play();
     };
@@ -575,7 +672,7 @@ export default function ParticlePortrait({ src, alt, className, onFormationChang
           <canvas ref={canvasRef} className="rz-portrait__canvas" aria-hidden="true" />
           <button type="button" className="rz-portrait__hit" onClick={handleActivate}>
             <span className="rz-visually-hidden">
-              {alt}. Activate to rearrange the particles into a shape; they return to the portrait after a few seconds.
+              Ramla’s R logo drawn in particles. Activate to turn the particles into her portrait photo, then into shapes; the R is drawn again after a few seconds.
             </span>
           </button>
         </>
