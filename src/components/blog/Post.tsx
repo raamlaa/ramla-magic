@@ -83,7 +83,7 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
                                 </Text>
                             )}
                         </Column>
-                        <Flex gap="s" vertical="center" horizontal="space-between" wrap>
+                        <Flex gap="s" vertical="center" horizontal="between" wrap>
                             {post.metadata.tag && (
                                 <Tag
                                     label={post.metadata.tag}
@@ -136,7 +136,7 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
                         </Text>
                     )}
                 </Column>
-                <Flex gap="s" vertical="center" horizontal="space-between" wrap>
+                <Flex gap="s" vertical="center" horizontal="between" wrap>
                     {post.metadata.tag && (
                         <Tag
                             label={post.metadata.tag}

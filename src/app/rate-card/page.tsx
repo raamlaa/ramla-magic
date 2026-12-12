@@ -240,7 +240,7 @@ export default function RateCardPage() {
               }`}
             >
               <Column fillWidth gap="m">
-                <Flex horizontal="space-between" vertical="center" wrap gap="12">
+                <Flex horizontal="between" vertical="center" wrap gap="12">
                   <Heading as="h3" variant="heading-strong-xl">
                     {offer.title}
                   </Heading>

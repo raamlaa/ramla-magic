@@ -30,8 +30,8 @@ export function Projects({ range }: ProjectsProps) {
           </Heading>
           <Grid
             columns="2"
-            mobileColumns="1"
-            tabletColumns="2"
+            m={{ columns: "2" }}
+            s={{ columns: "1" }}
             fillWidth
             gap="l"
           >

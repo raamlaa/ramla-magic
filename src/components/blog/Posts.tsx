@@ -33,8 +33,8 @@ export function Posts({
             {displayedBlogs.length > 0 && (
                 <Grid
                     columns={columns}
-                    mobileColumns="1"
-                    tabletColumns={columns === "1" ? "1" : "2"}
+                    m={{ columns: columns === "1" ? "1" : "2" }}
+                    s={{ columns: "1" }}
                     fillWidth marginBottom="40" gap="12">
                     {displayedBlogs.map((post) => (
                         <Post

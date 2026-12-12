@@ -76,12 +76,12 @@ export default function About() {
           position="fixed"
           paddingLeft="24"
           gap="32"
-          hide="s"
+          s={{ hide: true }}
         >
           <TableOfContents structure={structure} about={about} />
         </Column>
       )}
-      <Flex fillWidth mobileDirection="column" horizontal="center">
+      <Flex fillWidth s={{ direction: "column" }} horizontal="center">
         {about.avatar.display && (
           <Column
             className={styles.avatar}
@@ -225,7 +225,7 @@ export default function About() {
                   >
                     <Flex
                       fillWidth
-                      horizontal="space-between"
+                      horizontal="between"
                       vertical="end"
                       marginBottom="4"
                     >
