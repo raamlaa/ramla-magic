@@ -8,17 +8,21 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * The photo is sampled once into a few thousand points: brighter pixels get more
  * points and sit closer to the viewer, so the face keeps its shape in depth.
  * Each point is a damped spring pulled toward a target. The pointer pushes
- * nearby points away, a click swaps every target for a geometric formation,
- * and a few seconds later the targets switch back to the portrait.
+ * nearby points away, a click swaps every target for a formation (a handwritten
+ * R signed stroke by stroke, then geometric shapes), and a few seconds later the
+ * targets switch back to the portrait.
  *
  * Canvas 2D, no dependencies. Rendering pauses offscreen and in hidden tabs,
  * the point count adapts to the device and to measured frame time, and reduced
  * motion gets a single still frame.
  */
 
-type Formation = "sphere" | "torus" | "wave" | "helix";
-const FORMATIONS: Formation[] = ["sphere", "torus", "wave", "helix"];
+export type Formation = "signature" | "sphere" | "torus" | "wave" | "helix";
+const FORMATIONS: Formation[] = ["signature", "sphere", "torus", "wave", "helix"];
 const HOLD_MS = 3200;
+// The signature is written over SIGN_MS, then held before the portrait returns.
+const SIGN_MS = 1500;
+const SIGN_HOLD_MS = SIGN_MS + 2600;
 
 type Props = {
   src: string;
@@ -60,6 +64,7 @@ type Cloud = {
   tz: Float32Array;
   phase: Float32Array;
   delay: Float32Array;
+  fdelay: Float32Array; // seconds before a point leaves for its formation target
   size: Float32Array;
   bucket: Uint8Array;
   buckets: Uint32Array[];
@@ -172,6 +177,7 @@ function sampleImage(img: HTMLImageElement, target: number): Cloud | null {
     tz: new Float32Array(count),
     phase: new Float32Array(count),
     delay: new Float32Array(count),
+    fdelay: new Float32Array(count),
     size: new Float32Array(count),
     bucket: new Uint8Array(count),
     buckets: [],
@@ -204,7 +210,110 @@ function sampleImage(img: HTMLImageElement, target: number): Cloud | null {
   return cloud;
 }
 
+/**
+ * A handwritten R, as cubic Bézier segments in formation space (x right, y down,
+ * roughly -1..1). Strokes are listed in the order a pen would write them: the
+ * lead-in and stem, the bowl, the small loop where the bowl meets the stem, the
+ * leg with its exit kick, and finally the underline.
+ */
+type Pt = [number, number];
+type Seg = [Pt, Pt, Pt, Pt];
+const SIGNATURE: { segs: Seg[]; weight: number }[] = [
+  {
+    weight: 1,
+    segs: [
+      // lead-in hook, then the stem rising to the top
+      [[-0.74, 0.5], [-0.7, 0.68], [-0.5, 0.7], [-0.42, 0.46]],
+      [[-0.42, 0.46], [-0.33, 0.12], [-0.25, -0.42], [-0.16, -0.8]],
+      // bowl: over the top and back to the stem
+      [[-0.16, -0.8], [0.32, -0.98], [0.66, -0.66], [0.44, -0.34]],
+      [[0.44, -0.34], [0.28, -0.1], [-0.06, -0.08], [-0.2, -0.16]],
+      // the little loop where the bowl meets the stem
+      [[-0.2, -0.16], [-0.34, -0.24], [-0.32, -0.02], [-0.08, -0.04]],
+      // leg, kicking out to the right
+      [[-0.08, -0.04], [0.16, -0.04], [0.18, 0.42], [0.42, 0.56]],
+      [[0.42, 0.56], [0.58, 0.66], [0.74, 0.56], [0.84, 0.38]],
+    ],
+  },
+  {
+    // underline, written last and a little lighter
+    weight: 0.55,
+    segs: [[[-0.8, 0.84], [-0.3, 0.76], [0.35, 0.8], [0.86, 0.7]]],
+  },
+];
+
+type SignaturePath = { x: Float32Array; y: Float32Array; s: Float32Array; total: number };
+let signaturePath: SignaturePath | null = null;
+
+/** Samples the signature into a polyline with cumulative (weighted) arc length. */
+function getSignaturePath(): SignaturePath {
+  if (signaturePath) return signaturePath;
+  const steps = 160;
+  const xs: number[] = [];
+  const ys: number[] = [];
+  const ss: number[] = [];
+  let acc = 0;
+  for (const stroke of SIGNATURE) {
+    // Lifting the pen: the first point of a stroke adds no length, so nothing is
+    // placed along the jump from the previous stroke.
+    let penDown = false;
+    for (const [p0, p1, p2, p3] of stroke.segs) {
+      for (let k = 0; k <= steps; k++) {
+        const t = k / steps;
+        const m = 1 - t;
+        const x = m * m * m * p0[0] + 3 * m * m * t * p1[0] + 3 * m * t * t * p2[0] + t * t * t * p3[0];
+        const y = m * m * m * p0[1] + 3 * m * m * t * p1[1] + 3 * m * t * t * p2[1] + t * t * t * p3[1];
+        if (penDown) {
+          const dx = x - xs[xs.length - 1];
+          const dy = y - ys[ys.length - 1];
+          acc += Math.sqrt(dx * dx + dy * dy) * stroke.weight;
+        }
+        penDown = true;
+        xs.push(x);
+        ys.push(y);
+        ss.push(acc);
+      }
+    }
+  }
+  signaturePath = { x: Float32Array.from(xs), y: Float32Array.from(ys), s: Float32Array.from(ss), total: acc };
+  return signaturePath;
+}
+
+/** Places every point along the signature, ordered by how far along the pen is. */
+function setSignature(cloud: Cloud) {
+  const path = getSignaturePath();
+  const n = cloud.count;
+  const last = path.s.length - 1;
+  const nib = -0.6; // pen held at an angle: strokes across it are thicker
+  let j = 0;
+  for (let i = 0; i < n; i++) {
+    const jitter = (cloud.phase[i] / (Math.PI * 2) - 0.5) * 0.8;
+    const target = ((i + 0.5 + jitter) / n) * path.total;
+    while (j < last && path.s[j + 1] < target) j++;
+    const a = Math.max(0, Math.min(last - 1, j));
+    const span = path.s[a + 1] - path.s[a];
+    const f = span > 0 ? Math.max(0, Math.min(1, (target - path.s[a]) / span)) : 0;
+    const x = path.x[a] + (path.x[a + 1] - path.x[a]) * f;
+    const y = path.y[a] + (path.y[a + 1] - path.y[a]) * f;
+    const dx = path.x[a + 1] - path.x[a];
+    const dy = path.y[a + 1] - path.y[a];
+    const len = Math.sqrt(dx * dx + dy * dy) || 1;
+    const width = 0.012 + 0.038 * Math.abs(Math.sin(Math.atan2(dy, dx) - nib));
+    // spread across the stroke, denser in the middle
+    const k = cloud.phase[i] * 3.7;
+    const across = (cloud.delay[i] + (k - Math.floor(k)) - 1) * width;
+    cloud.tx[i] = x + (-dy / len) * across;
+    cloud.ty[i] = y + (dx / len) * across;
+    cloud.tz[i] = (cloud.delay[i] - 0.5) * 0.04;
+    cloud.fdelay[i] = (target / path.total) * (SIGN_MS / 1000);
+  }
+}
+
 function setFormation(cloud: Cloud, formation: Formation) {
+  if (formation === "signature") {
+    setSignature(cloud);
+    return;
+  }
   const n = cloud.count;
   const golden = Math.PI * (3 - Math.sqrt(5));
   for (let i = 0; i < n; i++) {
@@ -212,6 +321,7 @@ function setFormation(cloud: Cloud, formation: Formation) {
     let x = 0;
     let y = 0;
     let z = 0;
+    cloud.fdelay[i] = cloud.delay[i] * 0.35;
     if (formation === "sphere") {
       const yy = 1 - u * 2;
       const r = Math.sqrt(1 - yy * yy);
@@ -347,7 +457,8 @@ export default function ParticlePortrait({ src, alt, className, onFormationChang
       tilt.x += (targetTiltX - tilt.x) * 0.06;
       tilt.y += (targetTiltY - tilt.y) * 0.06;
       // A formation slowly spins; the portrait only sways.
-      const spin = s.formation ? (now - s.formationStart) / 1000 * 0.6 : 0;
+      // The signature faces the viewer, so it does not spin.
+      const spin = s.formation && s.formation !== "signature" ? ((now - s.formationStart) / 1000) * 0.6 : 0;
       const ry = tilt.y + spin;
       const cosY = Math.cos(ry);
       const sinY = Math.sin(ry);
@@ -374,7 +485,7 @@ export default function ParticlePortrait({ src, alt, className, onFormationChang
             let gx: number;
             let gy: number;
             let gz: number;
-            const staggered = inFormation && formationAge > c.delay[i] * 0.35;
+            const staggered = inFormation && formationAge > c.fdelay[i];
             if (staggered) {
               gx = c.tx[i];
               gy = c.ty[i];
@@ -386,7 +497,7 @@ export default function ParticlePortrait({ src, alt, className, onFormationChang
               gz = c.hz[i] + breath;
             }
             const entering = t < 2 && c.delay[i] * 0.6 > assembling;
-            const k1 = entering ? 0 : staggered ? 0.028 : 0.05;
+            const k1 = entering ? 0 : staggered ? (s.formation === "signature" ? 0.07 : 0.028) : 0.05;
             c.vx[i] = (c.vx[i] + (gx - c.px[i]) * k1) * 0.86;
             c.vy[i] = (c.vy[i] + (gy - c.py[i]) * k1) * 0.86;
             c.vz[i] = (c.vz[i] + (gz - c.pz[i]) * k1) * 0.86;
@@ -479,7 +590,7 @@ export default function ParticlePortrait({ src, alt, className, onFormationChang
       setFormation(cloud, formation);
       s.formation = formation;
       s.formationStart = performance.now();
-      s.releaseAt = s.formationStart + HOLD_MS;
+      s.releaseAt = s.formationStart + (formation === "signature" ? SIGN_HOLD_MS : HOLD_MS);
       callbacks.current.onFormationChange?.(formation);
       play();
     };
@@ -575,7 +686,7 @@ export default function ParticlePortrait({ src, alt, className, onFormationChang
           <canvas ref={canvasRef} className="rz-portrait__canvas" aria-hidden="true" />
           <button type="button" className="rz-portrait__hit" onClick={handleActivate}>
             <span className="rz-visually-hidden">
-              {alt}. Activate to rearrange the particles into a shape; they return to the portrait after a few seconds.
+              {alt}. Activate to rearrange the particles into a handwritten R or a shape; they return to the portrait after a few seconds.
             </span>
           </button>
         </>
