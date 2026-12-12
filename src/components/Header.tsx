@@ -108,6 +108,8 @@ export const Header = () => {
             zIndex={1}
           >
             <Flex
+              as="nav"
+              aria-label="Main"
               gap="4"
               vertical="center"
               textVariant="body-default-s"

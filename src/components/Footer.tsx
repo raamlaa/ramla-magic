@@ -35,7 +35,7 @@ export const Footer = () => {
                   href={item.link}
                   icon={item.icon}
                   tooltip={item.name}
-                  size="s"
+                  size="m"
                   variant="ghost"
                 />
               )

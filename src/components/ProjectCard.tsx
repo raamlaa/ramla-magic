@@ -32,6 +32,8 @@ interface ProjectCardProps {
   coverLabel?: string;
   /** Only ever true in `npm run dev`; drafts never reach production. */
   draft?: boolean;
+  /** Heading level for the title: h2 on index pages, h3 under a section heading. */
+  headingAs?: "h2" | "h3";
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -49,6 +51,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   meta,
   coverLabel,
   draft = false,
+  headingAs = "h3",
 }) => {
   const target = content === undefined ? href : content.trim() ? href : link || href;
   return (
@@ -115,7 +118,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           )}
           {title && (
             <Heading 
-              as="h3" 
+              as={headingAs} 
               wrap="balance" 
               variant="heading-strong-l"
               style={{ 

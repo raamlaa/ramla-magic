@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   const cover = post.metadata.image || post.metadata.images[0];
   return pageMetadata({
-    title: post.metadata.seoTitle || post.metadata.title,
+    title: `${post.metadata.seoTitle || post.metadata.title} – Work`,
     description: post.metadata.seoDescription || post.metadata.summary,
     path: `${work.path}/${post.slug}`,
     image: cover?.startsWith("/") ? cover : undefined,

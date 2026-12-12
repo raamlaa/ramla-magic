@@ -137,9 +137,21 @@ export default async function RootLayout({
               color: effects.lines.color,
             }}
           />
+          <a href="#main" className="skip-link">
+            Skip to content
+          </a>
           <Flex fillWidth minHeight="16" className="s-flex-hide" />
           <Header />
-          <Flex zIndex={0} fillWidth padding="l" horizontal="center" flex={1}>
+          <Flex
+            as="main"
+            id="main"
+            tabIndex={-1}
+            zIndex={0}
+            fillWidth
+            padding="l"
+            horizontal="center"
+            flex={1}
+          >
             <Flex horizontal="center" fillWidth minHeight="0">
               <RouteGuard>
                 {children}

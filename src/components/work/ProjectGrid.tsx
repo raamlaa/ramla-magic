@@ -90,6 +90,7 @@ export function ProjectGrid({
               meta={cardMeta(project)}
               coverLabel={project.categories[0]}
               draft={project.draft}
+              headingAs="h2"
             />
           ))}
         </Grid>
