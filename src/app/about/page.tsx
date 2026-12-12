@@ -9,23 +9,22 @@ import {
   Media,
   Tag,
   Text,
-  Meta,
-  Schema,
 } from "@once-ui-system/core";
-import { baseURL, about, person, social } from "@/resources";
+import { about, person, social } from "@/resources";
 import TableOfContents from "@/components/about/TableOfContents";
 import styles from "@/components/about/about.module.scss";
+import { JsonLd, pageMetadata, PageSchema, personJsonLd } from "@/components/seo";
 import React from "react";
+import fs from "fs";
+import path from "path";
 
 export async function generateMetadata() {
-  return Meta.generate({
-    title: about.title,
-    description: about.description,
-    baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(about.title)}`,
-    path: about.path,
-  });
+  return pageMetadata({ title: about.title, description: about.description, path: about.path });
 }
+
+/** The CV button only appears once the file is actually in /public. */
+const resumeAvailable = (href?: string) =>
+  Boolean(href) && fs.existsSync(path.join(process.cwd(), "public", href as string));
 
 export default function About() {
   const structure = [
@@ -53,22 +52,17 @@ export default function About() {
       display: about.studies.display,
       items: about.studies.institutions.map((institution) => institution.name),
     },
+    {
+      title: about.skills.title,
+      display: about.skills.display,
+      items: [],
+    },
   ];
+  const showResume = resumeAvailable(about.resume?.path);
   return (
     <Column maxWidth="m">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        title={about.title}
-        description={about.description}
-        path={about.path}
-        image={`/api/og/generate?title=${encodeURIComponent(about.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
-      />
+      <PageSchema title={about.title} description={about.description} path={about.path} />
+      <JsonLd id="person" data={personJsonLd()} />
       {about.tableOfContent.display && (
         <Column
           left="0"
@@ -76,12 +70,12 @@ export default function About() {
           position="fixed"
           paddingLeft="24"
           gap="32"
-          hide="s"
+          s={{ hide: true }}
         >
           <TableOfContents structure={structure} about={about} />
         </Column>
       )}
-      <Flex fillWidth mobileDirection="column" horizontal="center">
+      <Flex fillWidth s={{ direction: "column" }} horizontal="center">
         {about.avatar.display && (
           <Column
             className={styles.avatar}
@@ -194,6 +188,18 @@ export default function About() {
                 )}
               </Flex>
             )}
+            {showResume && (
+              <Flex className={styles.blockAlign} paddingTop="8" fitWidth data-border="rounded">
+                <Button
+                  href={about.resume.path}
+                  prefixIcon="download"
+                  label={about.resume.label}
+                  size="s"
+                  weight="default"
+                  variant="tertiary"
+                />
+              </Flex>
+            )}
           </Column>
 
           {about.intro.display && (
@@ -202,6 +208,7 @@ export default function About() {
               fillWidth
               gap="m"
               marginBottom="xl"
+              className={styles.intro}
             >
               {about.intro.description}
             </Column>
@@ -225,7 +232,7 @@ export default function About() {
                   >
                     <Flex
                       fillWidth
-                      horizontal="space-between"
+                      horizontal="between"
                       vertical="end"
                       marginBottom="4"
                     >
@@ -250,10 +257,19 @@ export default function About() {
                     <Text
                       variant="body-default-s"
                       onBackground="brand-weak"
-                      marginBottom="m"
+                      marginBottom={"previousRole" in experience && experience.previousRole ? "4" : "m"}
                     >
                       {experience.role}
                     </Text>
+                    {"previousRole" in experience && experience.previousRole && (
+                      <Text
+                        variant="body-default-s"
+                        onBackground="neutral-weak"
+                        marginBottom="m"
+                      >
+                        Previously: {experience.previousRole}
+                      </Text>
+                    )}
                     <Column as="ul" gap="16">
                       {experience.achievements.map(
                         (achievement: JSX.Element, index: number) => (
@@ -290,7 +306,7 @@ export default function About() {
                                 enlarge
                                 radius="m"
                                 //@ts-ignore
-                                sizes={image.width.toString()}
+                                sizes={`${image.width}rem`}
                                 //@ts-ignore
                                 alt={image.alt}
                                 //@ts-ignore
@@ -338,54 +354,33 @@ export default function About() {
             </>
           )}
 
-          {/* {about.technical.display && (
+          {about.skills.display && (
             <>
               <Heading
                 as="h2"
-                id={about.technical.title}
+                id={about.skills.title}
                 variant="display-strong-s"
-                marginBottom="40"
+                marginBottom="m"
               >
-                {about.technical.title}
+                {about.skills.title}
               </Heading>
-              <Column fillWidth gap="l">
-                {about.technical.skills.map((skill, index) => (
-                  <Column key={`${skill}-${index}`} fillWidth gap="4">
-                    <Text id={skill.title} variant="heading-strong-l">{skill.title}</Text>
-                    <Text variant="body-default-m" onBackground="neutral-weak">
-                      {skill.description}
+              <Column fillWidth gap="20" marginBottom="40">
+                {about.skills.groups.map((group) => (
+                  <Column key={group.title} fillWidth gap="4">
+                    <Text variant="label-default-s" onBackground="neutral-weak">
+                      {group.title}
                     </Text>
-                    {skill.images && skill.images.length > 0 && (
-                      <Flex fillWidth paddingTop="m" gap="12" wrap>
-                        {skill.images.map((image, index) => (
-                          <Flex
-                            key={index}
-                            border="neutral-medium"
-                            radius="m"
-                            //@ts-ignore
-                            minWidth={image.width}
-                            //@ts-ignore
-                            height={image.height}
-                          >
-                            <Media
-                              enlarge
-                              radius="m"
-                              //@ts-ignore
-                              sizes={image.width.toString()}
-                              //@ts-ignore
-                              alt={image.alt}
-                              //@ts-ignore
-                              src={image.src}
-                            />
-                          </Flex>
-                        ))}
-                      </Flex>
+                    <Text variant="body-default-m">{group.hands.join(" · ")}</Text>
+                    {group.familiar.length > 0 && (
+                      <Text variant="body-default-s" onBackground="neutral-weak">
+                        Familiar with: {group.familiar.join(" · ")}
+                      </Text>
                     )}
                   </Column>
                 ))}
               </Column>
             </>
-          )} */}
+          )}
         </Column>
       </Flex>
     </Column>

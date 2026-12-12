@@ -1,63 +1,37 @@
-import { getPosts } from "@/utils/utils";
-import { Column, Heading, Grid } from "@once-ui-system/core";
-import { ProjectCard } from "@/components";
+import { Column } from "@once-ui-system/core";
+import { getProjects, toCardData, type Collection } from "@/utils/utils";
+import { ProjectGrid } from "./ProjectGrid";
 
 interface ProjectsProps {
+  collection?: Collection;
   range?: [number, number?];
+  /** Filter order; pass an empty array to hide filters. */
+  categories?: string[];
+  filterLabel?: string;
+  /** Leave out archived (`archive: true`) entries, e.g. the Lab's engineering archive. */
+  excludeArchive?: boolean;
 }
 
-export function Projects({ range }: ProjectsProps) {
-  let allProjects = getPosts(["src", "app", "work", "projects"]);
+export function Projects({
+  collection = "work",
+  range,
+  categories = [],
+  filterLabel,
+  excludeArchive = false,
+}: ProjectsProps) {
+  const all = getProjects(collection).filter((p) => !(excludeArchive && p.metadata.archive));
 
-  const sortedProjects = allProjects.sort((a, b) => {
-    return (
-      new Date(b.metadata.publishedAt).getTime() -
-      new Date(a.metadata.publishedAt).getTime()
-    );
-  });
+  const displayed = range ? all.slice(range[0] - 1, range[1] ?? all.length) : all;
 
-  const displayedProjects = range
-    ? sortedProjects.slice(range[0] - 1, range[1] ?? sortedProjects.length)
-    : sortedProjects;
+  if (displayed.length === 0) return null;
 
   return (
     <Column fillWidth marginBottom="40">
-      {/* Projects Grid */}
-      {displayedProjects.length > 0 && (
-        <Column fillWidth gap="m" paddingX="l">
-          <Heading as="h2" variant="display-strong-s" marginBottom="s">
-            Projects
-          </Heading>
-          <Grid
-            columns="2"
-            mobileColumns="1"
-            tabletColumns="2"
-            fillWidth
-            gap="l"
-          >
-            {displayedProjects.map((post, index) => (
-              <ProjectCard
-                priority={index < 2}
-                key={post.slug}
-                href={`work/${post.slug}`}
-                images={post.metadata.images}
-                title={post.metadata.title}
-                description={post.metadata.summary}
-                content={post.content}
-                avatars={
-                  post.metadata.team?.map((member) => ({
-                    src: member.avatar,
-                  })) || []
-                }
-                link={post.metadata.link || ""}
-                category={post.metadata.tag}
-                tags={post.metadata.tags}
-                comparison={post.metadata.comparison || false}
-              />
-            ))}
-          </Grid>
-        </Column>
-      )}
+      <ProjectGrid
+        projects={displayed.map((post) => toCardData(post, collection))}
+        categories={categories}
+        filterLabel={filterLabel}
+      />
     </Column>
   );
 }

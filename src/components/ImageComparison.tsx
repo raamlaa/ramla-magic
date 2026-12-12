@@ -18,36 +18,31 @@ export const ImageComparison: React.FC<ImageComparisonProps> = ({
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const handleMove = (clientX: number) => {
-    if (!containerRef.current) return;
-
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-    const percentage = (x / rect.width) * 100;
-
-    setSliderPosition(percentage);
+  // preventDefault stops the browser starting a native image drag, which would
+  // swallow the mousemove/mouseup events the slider depends on.
+  const handleMouseDown = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsDragging(true);
   };
-
-  const handleMouseDown = () => setIsDragging(true);
-  const handleMouseUp = () => setIsDragging(false);
-
-  const handleMouseMove = (e: MouseEvent) => {
-    if (!isDragging) return;
-    handleMove(e.clientX);
-  };
-
-  const handleTouchMove = (e: TouchEvent) => {
-    if (!isDragging) return;
-    handleMove(e.touches[0].clientX);
-  };
+  const handleTouchStart = () => setIsDragging(true);
 
   useEffect(() => {
-    if (isDragging) {
-      document.addEventListener("mousemove", handleMouseMove);
-      document.addEventListener("mouseup", handleMouseUp);
-      document.addEventListener("touchmove", handleTouchMove);
-      document.addEventListener("touchend", handleMouseUp);
-    }
+    if (!isDragging) return;
+
+    const move = (clientX: number) => {
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
+      setSliderPosition((x / rect.width) * 100);
+    };
+    const handleMouseMove = (e: MouseEvent) => move(e.clientX);
+    const handleTouchMove = (e: TouchEvent) => move(e.touches[0].clientX);
+    const handleMouseUp = () => setIsDragging(false);
+
+    document.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("mouseup", handleMouseUp);
+    document.addEventListener("touchmove", handleTouchMove);
+    document.addEventListener("touchend", handleMouseUp);
 
     return () => {
       document.removeEventListener("mousemove", handleMouseMove);
@@ -69,7 +64,7 @@ export const ImageComparison: React.FC<ImageComparisonProps> = ({
         userSelect: "none",
       }}
       onMouseDown={handleMouseDown}
-      onTouchStart={handleMouseDown}
+      onTouchStart={handleTouchStart}
     >
       {/* After Image (Background) */}
       <div style={{ position: "relative", width: "100%", height: "100%" }}>

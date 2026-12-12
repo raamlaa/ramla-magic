@@ -11,19 +11,33 @@ import {
 } from "@once-ui-system/core";
 import Image from "next/image";
 import { ImageComparison } from "./ImageComparison";
+import { TypographicCover } from "./TypographicCover";
+import { ProjectPreview } from "./previews";
+import { hasPreview } from "./previewSlugs";
 
 interface ProjectCardProps {
   href: string;
   priority?: boolean;
   images: string[];
   title: string;
-  content: string;
+  /** Legacy: when set and non-empty, the card links to `href`, otherwise to `link`. */
+  content?: string;
   description: string;
-  avatars: { src: string }[];
-  link: string;
+  avatars?: { src: string }[];
+  link?: string;
   category?: string;
   tags?: string[];
   comparison?: boolean;
+  /** Small meta line above the title, e.g. "In development · 2025". */
+  meta?: string;
+  /** Label for the typographic cover shown when there are no images. */
+  coverLabel?: string;
+  /** Only ever true in `npm run dev`; drafts never reach production. */
+  draft?: boolean;
+  /** Heading level for the title: h2 on index pages, h3 under a section heading. */
+  headingAs?: "h2" | "h3";
+  /** Used to look up a live preview when the project has no images. */
+  slug?: string;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -38,13 +52,22 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   tags = [],
   priority = false,
   comparison = false,
+  meta,
+  coverLabel,
+  draft = false,
+  headingAs = "h3",
+  slug,
 }) => {
+  const livePreview = images.length === 0 && hasPreview(slug);
+  // A typographic cover carries the description, so the body doesn't repeat it.
+  const typographic = images.length === 0 && !livePreview;
+  const target = content === undefined ? href : content.trim() ? href : link || href;
   return (
     <SmartLink
       fillWidth
       unstyled
       style={{ borderRadius: 'var(--radius-l)' }}
-      href={content?.trim() ? href : link || href}>
+      href={target}>
       <Column
         fillWidth
         gap="l"
@@ -60,6 +83,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         }}
         className="project-card"
       >
+        {livePreview && slug && <ProjectPreview slug={slug} className="rz-previewbox--card" />}
+        {typographic && <TypographicCover title={title} text={description} eyebrow={coverLabel} />}
         {images.length > 0 && (
           comparison && images.length >= 2 ? (
             <ImageComparison
@@ -90,9 +115,19 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           gap="m"
           paddingX="l"
           paddingBottom="l">
+          {(meta || draft) && (
+            <Text variant="label-default-s" onBackground="neutral-weak">
+              {draft && (
+                <Text as="span" onBackground="danger-weak">
+                  Draft (dev only){meta ? " · " : ""}
+                </Text>
+              )}
+              {meta}
+            </Text>
+          )}
           {title && (
             <Heading 
-              as="h3" 
+              as={headingAs} 
               wrap="balance" 
               variant="heading-strong-l"
               style={{ 
@@ -104,7 +139,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               {title}
             </Heading>
           )}
-          {description?.trim() && (
+          {!typographic && description?.trim() && (
             <Text 
               wrap="balance" 
               variant="body-default-s" 

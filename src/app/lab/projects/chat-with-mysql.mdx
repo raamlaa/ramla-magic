@@ -1,0 +1,20 @@
+---
+title: "Chat With a Database"
+subtitle: "Ask a question in plain English, get an answer from a SQL database."
+summary: "A Streamlit chat app where LangChain turns your question into SQL, runs it against MySQL, and explains the result. Built following an alejandro-ao tutorial."
+publishedAt: "2024-03-24"
+year: "2024"
+status: "experiment"
+projectType: "Learning project (tutorial)"
+categories: ["Artificial Intelligence", "Engineering"]
+stack: ["Python", "Streamlit", "LangChain", "Groq (Mixtral 8x7B)", "MySQL"]
+github: "https://github.com/raamlaa/chat-with-mysql"
+published: false
+credits: "Built following alejandro-ao's chat-with-mysql tutorial."
+---
+
+{/* DRAFT: a real Groq API key is in this repo's git history (.env.local, later deleted). Revoke the key, then set published: true. */}
+
+## How it works
+
+You connect to a MySQL database from the sidebar (the demo uses the Chinook sample database). When you ask a question, one LangChain chain writes a SQL query from the database schema and the chat history. The app runs the query, and a second chain turns the rows into a plain-English answer.

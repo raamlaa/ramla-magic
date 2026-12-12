@@ -12,6 +12,7 @@ import {
 import { about, baseURL, person } from "@/resources";
 
 import styles from "./rate-card.module.scss";
+import { pageMetadata } from "@/components/seo";
 
 const rateCard = {
   path: "/rate-card",
@@ -134,10 +135,9 @@ const fullRateCard = {
 };
 
 export async function generateMetadata() {
-  return Meta.generate({
+  return pageMetadata({
     title: rateCard.title,
     description: rateCard.description,
-    baseURL,
     image: `/api/og/generate?title=${encodeURIComponent("Rate Card")}`,
     path: rateCard.path,
   });
@@ -240,7 +240,7 @@ export default function RateCardPage() {
               }`}
             >
               <Column fillWidth gap="m">
-                <Flex horizontal="space-between" vertical="center" wrap gap="12">
+                <Flex horizontal="between" vertical="center" wrap gap="12">
                   <Heading as="h3" variant="heading-strong-xl">
                     {offer.title}
                   </Heading>

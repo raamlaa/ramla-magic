@@ -1,16 +1,18 @@
-import { home } from "./content";
+import { home, person } from "./content";
 
-// IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
-const baseURL = "https://demo.magic-portfolio.com";
+// Canonical domain, used for SEO in meta tags, schema, sitemap and robots
+const baseURL = "https://ramla.cc";
 
+// Routes listed here are enabled and included in the sitemap.
+// Navigation order is defined in components/Header.tsx.
 const routes = {
   "/": true,
   "/about": true,
   "/work": true,
+  "/lab": true,
   "/blog": true,
   "/gallery": true,
   "/rate-card": true,
-  "/studio": true,
 };
 
 const display = {
@@ -21,17 +23,18 @@ const display = {
 
 // Enable password protection on selected routes
 // Set password in the .env file, refer to .env.example
-const protectedRoutes = {
-  "/work/automate-design-handovers-with-a-figma-to-code-pipeline": true,
-};
+// Example: { "/work/some-private-project": true }
+const protectedRoutes = {};
 
 // Import and set font for each variant
-import { Geist } from "next/font/google";
-import { Geist_Mono } from "next/font/google";
+import { Archivo, Geist, Geist_Mono } from "next/font/google";
 
-const heading = Geist({
+// Display face: Archivo is a grotesk with a width axis, so headlines can be set
+// condensed and heavy while staying in the same family.
+const heading = Archivo({
   variable: "--font-heading",
   subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -62,7 +65,7 @@ const fonts = {
 
 // default customization applied to the HTML in the main layout.tsx
 const style = {
-  theme: "light", // dark | light | system
+  theme: "dark", // dark | light | system
   neutral: "gray", // sand | gray | slate | custom
   brand: "blue", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
   accent: "cyan", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
@@ -96,7 +99,7 @@ const effects = {
     radius: 100,
   },
   gradient: {
-    display: true,
+    display: false,
     opacity: 30,
     x: 50,
     y: 50,
@@ -107,7 +110,7 @@ const effects = {
     colorEnd: "accent-background-strong",
   },
   dots: {
-    display: true,
+    display: false,
     opacity: 30,
     size: "2",
     color: "brand-background-strong",
@@ -173,20 +176,21 @@ const mailchimp = {
   }
 };
 
-// default schema data
+// default schema data (used for Person structured data)
 const schema = {
   logo: "",
-  type: "Organization",
-  name: "Once UI",
+  type: "Person",
+  name: person.name,
+  jobTitle: person.role,
   description: home.description,
-  email: "lorant@once-ui.com",
+  email: person.email,
+  location: person.location,
 };
 
-// social links
+// profiles that represent the same person, used in structured data
 const sameAs = {
-  threads: "https://www.threads.com/@once_ui",
-  linkedin: "https://www.linkedin.com/company/once-ui/",
-  discord: "https://discord.com/invite/5EyAQ4eNdS",
+  github: "https://github.com/raamlaa",
+  linkedin: "https://www.linkedin.com/in/raamlaa/",
 };
 
 export { display, mailchimp, routes, protectedRoutes, baseURL, fonts, style, schema, sameAs, effects, dataStyle };

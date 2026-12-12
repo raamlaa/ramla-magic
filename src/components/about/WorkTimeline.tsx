@@ -29,7 +29,7 @@ export const WorkTimeline: React.FC<WorkTimelineProps> = ({ experiences }) => {
           fillWidth
           gap="l"
           style={{ position: "relative" }}
-          mobileDirection="column"
+          s={{ direction: "column" }}
         >
           {/* Timeline Dot Only */}
           <Column
@@ -65,7 +65,7 @@ export const WorkTimeline: React.FC<WorkTimelineProps> = ({ experiences }) => {
 
           {/* Minimal Content */}
           <Column fillWidth gap="s" flex={1}>
-            <Flex horizontal="space-between" vertical="start" gap="m" wrap>
+            <Flex horizontal="between" vertical="start" gap="m" wrap>
               <Column gap="2">
                 <Text variant="heading-strong-m">{experience.company}</Text>
                 <Text variant="body-default-s" onBackground="neutral-weak">

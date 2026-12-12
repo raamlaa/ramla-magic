@@ -1,0 +1,29 @@
+---
+title: "AI Notes"
+subtitle: "A notes app where every notebook gets an AI-generated cover and the editor can finish your sentences."
+summary: "A Notion-style notes app with Clerk sign-in, DALL·E notebook covers and GPT-3.5 autocomplete in the editor. Built following Elliott Chong's AI notes tutorial."
+publishedAt: "2023-10-18"
+year: "2023"
+status: "experiment"
+projectType: "Learning project (tutorial)"
+categories: ["Artificial Intelligence", "Web Experiments"]
+stack: ["Next.js 13", "TypeScript", "OpenAI (GPT-3.5, DALL·E)", "Vercel AI SDK", "Clerk", "Drizzle ORM", "Neon Postgres", "Firebase Storage", "TipTap"]
+github: "https://github.com/raamlaa/ai-notes-app"
+order: 9
+contribution: "Built it end to end by following the tutorial closely. The app structure is the tutorial author's."
+credits: "Built following Elliott Chong's AI notes (\"aideation\") tutorial."
+related: ["every-answer", "paint-my-mood"]
+---
+
+## What it does
+
+- **Covers that make themselves.** When you create a notebook, GPT-3.5 writes an image prompt from its name, DALL·E 2 generates a cover, and the image is saved to Firebase Storage.
+- **An editor that autocompletes.** Notes are written in a TipTap rich-text editor. A keyboard shortcut asks GPT-3.5 to continue your sentence, streamed in as it's written.
+- **Real accounts and storage.** Sign-in is handled by Clerk, and notes live in Neon Postgres through Drizzle ORM.
+
+## Why it's interesting
+
+The AI is in the middle of the app rather than bolted on, next to all the ordinary full-stack parts: auth, a real database, file storage and streamed model responses.
+
+
+{/* TODO(ramla): the README demo video is 22 MB. Trim it to a short clip under 5 MB and add it as `video:` above. */}

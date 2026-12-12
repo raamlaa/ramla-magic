@@ -1,30 +1,31 @@
-"use client";
+import { home } from "@/resources";
+import { Hero } from "@/components/home/Hero";
+import { Collaborators } from "@/components/home/Collaborators";
+import { Intro } from "@/components/home/Intro";
+import { Showcase } from "@/components/home/Showcase";
+import { LabSection } from "@/components/home/LabSection";
+import { OutsideCode } from "@/components/home/OutsideCode";
+import { JsonLd, pageMetadata, PageSchema, personJsonLd } from "@/components/seo";
+import { getProjects } from "@/utils/utils";
 
-import React from "react";
-
-import { Column, Schema } from "@once-ui-system/core";
-import { home, about, person, baseURL } from "@/resources";
-import { HeroSection } from "@/components/home/HeroSection";
+export async function generateMetadata() {
+  return pageMetadata({ title: home.title, description: home.description, path: home.path });
+}
 
 export default function Home() {
-  return (
-    <Column fillWidth horizontal="center" vertical="center">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        path={home.path}
-        title={home.title}
-        description={home.description}
-        image={`/api/og/generate?title=${encodeURIComponent(home.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
-      />
+  const labCount = getProjects("lab").filter((p) => p.metadata.published && !p.metadata.archive).length;
 
-      {/* Hero Section Only */}
-      <HeroSection />
-    </Column>
+  return (
+    <div className="rz-home">
+      <PageSchema title={home.title} description={home.description} path={home.path} />
+      <JsonLd id="person" data={personJsonLd()} />
+
+      <Hero />
+      <Collaborators />
+      <Intro />
+      <Showcase />
+      <LabSection count={labCount} />
+      <OutsideCode />
+    </div>
   );
 }

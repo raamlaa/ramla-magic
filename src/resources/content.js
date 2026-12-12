@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Logo } from "@once-ui-system/core";
 
 const person = {
@@ -9,18 +10,19 @@ const person = {
   role: "Creative Technologist",
   avatar: "/images/avatar.jpg",
   email: "ramlaazouni@outlook.com",
-  location: "Africa/Tunis", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-  languages: ["English", "Arabic","French"], // optional: Leave the array empty if you don't want to display languages
+  // Human-readable location, shown in the header and on the About page
+  location: "Dubai, UAE",
+  // IANA time zone identifier used by the header clock
+  timeZone: "Asia/Dubai",
+  languages: ["English", "Arabic", "French"], // optional: Leave the array empty if you don't want to display languages
 };
 
 const newsletter = {
   display: false,
-  title: <>Subscribe to {person.firstName}'s Newsletter</>,
+  title: <>Subscribe to {person.firstName}’s Newsletter</>,
   description: (
     <>
-      🎮 Gaming YouTuber | 🚀 Project Manager @ TAWA | 👩‍💻 Creative Technologist<br />
-      Hey, Im Ramla. A storyteller, strategist, and builder at the intersection of tech and creativity.
-
+      Notes on building things, AI experiments and the creator economy.
     </>
   ),
 };
@@ -49,22 +51,55 @@ const social = [
 const home = {
   path: "/",
   label: "Home",
-  title: `Ramla's Portfolio`,
-  description: `Portfolio website showcasing my work as a Creative Technologist`,
-  headline: <>builder at the intersection of tech and creativity</>,
-  subline: <>🎮 Gaming YouTuber | 🚀 Project Manager @ TAWA | 👩‍💻 Creative Technologist</>,
-  featured: {
-    display: false,
-    title: "",
-    href: ""
-  }
+  title: `${person.name} — Creative Technologist & Product Builder`,
+  description:
+    "Creative technologist and computer engineer based in Dubai, building AI experiments, software products and creative experiences for the creator economy. Tech Lead at 8Flamez and Venture Lead at KLIBBR.",
+  // Floating hero badges. Keep this to six: on mobile only the 1st, 2nd,
+  // 5th and 6th are shown. Use "\n" for a line break.
+  badges: [
+    "CREATIVE\nTECHNOLOGIST",
+    "TECH\nLEAD",
+    "AI\nEXPERIMENTER",
+    "CONTENT\nCREATOR",
+    "PRODUCT\nBUILDER",
+    "STORYTELLER",
+  ],
+  // Animated hero numbers. Only list figures you can back up.
+  // A `value` of "lab" is replaced with the live count of published Lab experiments.
+  stats: [
+    { value: 3, suffix: "+", label: "YEARS IN\nCREATOR\nECONOMY" },
+    { value: "lab", suffix: "", label: "EXPERIMENTS\nIN THE\nLAB" },
+    { value: 3, suffix: "", label: "LANGUAGES\nI WORK IN" },
+    // TODO(ramla): confirm these before re-enabling — see PORTFOLIO_CONTENT_NEEDED.md
+    // { value: 10, suffix: "+", label: "CREATORS\nMANAGED" },
+    // { value: 7, suffix: "", label: "TEAMS\nLED" },
+  ],
+  intro: [
+    "I'm Ramla, a computer engineer who somehow ended up working with some of the biggest creators in the Arab world.",
+    "Along the way, I started building the tools I wished existed.",
+    "Today, I lead tech at 8Flamez, build products for the creator economy, and spend an unreasonable amount of time experimenting with AI to see what else it can do.",
+  ],
+  selectedWork: {
+    display: true,
+    title: "Selected work",
+    // Slugs from src/app/work/projects or src/app/lab/projects, in display order.
+    // Drafts are skipped automatically.
+    slugs: [
+      "klibbr",
+      "8flamez-os",
+      "content-factory",
+      "paint-my-mood",
+      "what-does-your-voice-look-like",
+      "aburob-yt",
+    ],
+  },
 };
 
 const about = {
   path: "/about",
   label: "About",
   title: `About – ${person.name}`,
-  description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+  description: `${person.name} is a creative technologist and computer engineer based in ${person.location}. Tech Lead at 8Flamez, Venture Lead at KLIBBR, and previously researcher, strategist and content lead for creators across the Arab world.`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -76,11 +111,29 @@ const about = {
     display: true,
     link: "https://cal.com/raamlaa/30min",
   },
+  // Download CV link. The button only renders if this file exists in /public.
+  resume: {
+    path: "/resume/Ramla-Azouni-Creative-Technologist.pdf",
+    label: "Download CV",
+  },
   intro: {
-    display: false,
+    display: true,
     title: "Introduction",
     description: (
       <>
+        <p>
+          I started with computer engineering, got distracted by YouTube, and somehow ended up
+          building software for creators.
+        </p>
+        <p>
+          I’ve worked on both sides of the screen. Researching videos, writing scripts, designing
+          experiences, building AI experiments and figuring out how to turn messy workflows into
+          actual products.
+        </p>
+        <p>
+          These days, I’m based in Dubai, leading tech at 8Flamez and building KLIBBR.
+        </p>
+        <p>I still spend a lot of my free time making things just to see if I can.</p>
       </>
     ),
   },
@@ -95,36 +148,44 @@ const about = {
           </a>
         ),
         timeframe: "11/2025 - Present",
-        role: "Operations Manager",
+        // Current roles first. The role line under the company is built from this list.
+        // TODO(ramla): add the date you moved from Operations Manager into Tech Lead,
+        // then split this into two entries if you want the dates shown.
+        role: "Tech Lead · Venture Lead, KLIBBR",
+        previousRole: "Operations Manager",
         achievements: [
           <>
-            Led end-to-end operations across Kings League events, managing logistics, schedules, and execution in high-pressure, live environments
+            Lead technology across the company: the internal tools we run the agency on, and the
+            tech side of new ventures.
           </>,
           <>
-            Coordinated cross-functionally with league organizers, production teams, and stakeholders to ensure seamless match-day operations
+            Lead product development for <Link href="/work/klibbr">KLIBBR</Link>, a platform for the
+            short-form video editors behind creator content.
           </>,
           <>
-          Managed travel, accommodation, and on-ground logistics for players and team across international events
+            Mapped how work actually moves through the agency, from first lead to invoice, and
+            started turning it into one connected system (<Link href="/work/8flamez-os">8Flamez OS</Link>).
           </>,
-
           <>
-          Built internal systems and workflows to track operations, budgets, and reporting, improving team efficiency and visibility
+            Sit between technical, creative and business teams, and test where AI-assisted
+            workflows genuinely save time.
           </>,
-
           <>
-          Handled real-time problem solving and crisis management without disrupting execution
+            Before moving into tech, I ran operations for Kings League events: logistics,
+            schedules, travel and match-day coordination with organisers and production teams,
+            in very live, very unforgiving environments.
           </>,
         ],
         images: [
           {
             src:"/images/brazil/kl.png",
-            alt: "Kings League Event",
+            alt: "Ramla at a Kings League event venue",
             width: 16,
             height: 9,
           },
           {
             src:"/images/brazil/kl-badge.jpg",
-            alt: "Kings League Event",
+            alt: "Kings League event accreditation badge",
             width: 16,
             height: 9,
           },
@@ -154,11 +215,13 @@ const about = {
         role: "Project Manager",
         achievements: [
           <>
-            Designed and developed key features for "Content Factory," including the UGC Creator Toolbox, the platform's first AI-powered
-Media Kit, and the Highlighted Creators module.
+            Designed and developed features for{" "}
+            <Link href="/work/content-factory">Content Factory</Link>, TAWA’s platform for content
+            creators: the UGC Creator Toolbox, the platform’s first AI-powered Media Kit, and the
+            Highlighted Creators module.
           </>,
           <>
-            Led independent projects like the Samy Chaffai Masterclass and the TAWA agency website.
+            Led the Samy Chaffai Masterclass project and the TAWA agency website.
           </>,
         ],
         images: [],
@@ -173,104 +236,103 @@ Media Kit, and the Highlighted Creators module.
         role: "Content Lead",
         achievements: [
           <>
-            Turned raw ideas, scripts, and footage into high-performing, platform-native content. I lead Short and Long content strategy, organize creator assets, pitch concepts and series And write hooks and captions.
+            Led short- and long-form content strategy: pitching concepts and series, writing hooks
+            and captions, and turning raw ideas, scripts and footage into platform-native videos.
           </>,
           <>
-            Guided the editorial flow from ideation to publishing all while aligning with the creator's voice and growth goals.
+            Ran the editorial flow from idea to publish while keeping everything in the creator’s
+            own voice.
           </>,
         ],
         images: [
           // optional: leave the array empty if you don't want to display images
           {
-            src:"/images/gallery/KoussayBiz.png",
-            alt: "KoussayBiz Project",
+            src: "/images/gallery/KoussayBiz.png",
+            alt: "KoussayBiz video thumbnail",
             width: 16,
             height: 9,
           },
-                    {
-            src:"/images/gallery/Koussaybiz-badhabits.png",
-            alt: "KoussayBiz Project",
-            width: 16,
-            height: 9,
-          },
-
           {
-            src:"/images/gallery/Bali 1.png",
-            alt: "KoussayBiz Project",
+            src: "/images/gallery/Koussaybiz-badhabits.png",
+            alt: "KoussayBiz video thumbnail about bad habits",
+            width: 16,
+            height: 9,
+          },
+          {
+            src: "/images/gallery/Bali 1.png",
+            alt: "KoussayBiz Bali video thumbnail",
             width: 16,
             height: 9,
           },
         ],
       },
-
-
-
-
       {
         company: (
           <a href="https://www.youtube.com/@aburob" target="_blank" rel="noopener noreferrer">
-            Aburob's Productions
+            Aburob’s Productions
           </a>
         ),
         timeframe: "07/2024 - 08/2024",
         role: "Content Researcher",
         achievements: [
           <>
-            Collaborated directly with YouTuber Ahmad Aburob to research and enrich content strategies, increasing viewer engagement.
-
+            Researched stories and angles directly with YouTuber Ahmad Aburob, helping shape videos
+            before they were scripted.
           </>,
           <>
-            Managed pre-travel experience research and coordinated media access for the production team in multiple countries.
+            Handled pre-travel research and coordinated media access for the production team
+            across multiple countries.
           </>,
         ],
         images: [
           {
             src: "/images/gallery/aburob-lie.jpg",
-            alt: "Aburob - Lie Detector",
+            alt: "Thumbnail from Ahmad Aburob's lie detector video",
             width: 16,
             height: 9,
           },
         ],
       },
-
       {
-  company: (
-    <a href="https://www.linkedin.com/company/etijah-coaching-consulting" target="_blank" rel="noopener noreferrer">
-      Etijah Coaching & Consulting Services
-    </a>
-  ),
-  timeframe: "05/2024 - 07/2024",
-  role: "IT Project Coordinator",
-  achievements: [
-    <>
-      Supported daily operations of generative AI-based projects, including bootcamps and hackathons.
-    </>,
-    <>
-      Revamped educational materials and designed new problem statements for innovation-driven hackathons.
-    </>,
-  ],
-
-},
-{
-  company: (
-    <a href="https://www.facebook.com/TGTunisia" target="_blank" rel="noopener noreferrer">
-      TGTV - Tunisian Gamers TV
-    </a>
-  ),
-  timeframe: "12/2021 - 10/2022",
-  role: "Community Manager",
-  achievements: [
-    <>
-      Developed a content strategy that lifted traffic by 30% within two weeks by addressing copyright challenges.
-    </>,
-    <>
-      Rebranded the platform’s visual identity and produced multimedia content to promote Tunisian e-sports talent.
-    </>,
-  ],
-
-}
-
-
+        company: (
+          <a
+            href="https://www.linkedin.com/company/etijah-coaching-consulting"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Etijah Coaching & Consulting Services
+          </a>
+        ),
+        timeframe: "05/2024 - 07/2024",
+        role: "IT Project Coordinator",
+        achievements: [
+          <>
+            Supported the day-to-day running of generative AI bootcamps and hackathons.
+          </>,
+          <>
+            Reworked the educational material and wrote new problem statements for the hackathons.
+          </>,
+        ],
+      },
+      {
+        company: (
+          <a href="https://www.facebook.com/TGTunisia" target="_blank" rel="noopener noreferrer">
+            TGTV - Tunisian Gamers TV
+          </a>
+        ),
+        timeframe: "12/2021 - 10/2022",
+        role: "Community Manager",
+        achievements: [
+          <>
+            Developed a content strategy that lifted traffic by 30% within two weeks by working
+            around copyright challenges.
+          </>,
+          <>
+            Rebranded the platform’s visual identity and produced multimedia content promoting
+            Tunisian e-sports talent.
+          </>,
+        ],
+      },
     ],
   },
   studies: {
@@ -279,67 +341,86 @@ Media Kit, and the Highlighted Creators module.
     institutions: [
       {
         name: "University of Tunis El Manar",
-        description: <>Studied Computer engineering.</>,
+        description: (
+          <>Bachelor’s degree in Computer Engineering · Faculty of Sciences of Tunis · 2021–2024</>
+        ),
       },
-
     ],
   },
-  // technical: {
-  //   display: true, // set to false to hide this section
-  //   title: "Technical skills",
-  //   skills: [
-  //     {
-  //       title: "Figma",
-  //       description: <>Able to prototype in Figma with Once UI with unnatural speed.</>,
-  //       // optional: leave the array empty if you don't want to display images
-  //       images: [
-  //         {
-  //           src: "/images/projects/project-01/cover-02.jpg",
-  //           alt: "Project image",
-  //           width: 16,
-  //           height: 9,
-  //         },
-  //         {
-  //           src: "/images/projects/project-01/cover-03.jpg",
-  //           alt: "Project image",
-  //           width: 16,
-  //           height: 9,
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       title: "Next.js",
-  //       description: <>Building next gen apps with Next.js + Once UI + Supabase.</>,
-  //       // optional: leave the array empty if you don't want to display images
-  //       images: [
-  //         {
-  //           src: "/images/projects/project-01/cover-04.jpg",
-  //           alt: "Project image",
-  //           width: 16,
-  //           height: 9,
-  //         },
-  //       ],
-  //     },
-  //   ],
-  // },
+  // Grouped by what I use them for. No proficiency bars on purpose.
+  // `hands` = things I've built with; `familiar` = things I've used but not built much with.
+  skills: {
+    display: true,
+    title: "Things I work with",
+    groups: [
+      {
+        title: "Build",
+        hands: ["Python", "JavaScript", "TypeScript", "React", "Next.js", "HTML & CSS", "Tailwind CSS", "Streamlit", "REST APIs", "Git"],
+        familiar: ["Node.js & Express", "PostgreSQL", "Docker", "Java & Android"],
+      },
+      {
+        title: "AI & experimentation",
+        hands: ["OpenAI API", "Hugging Face", "Transformers.js", "LangChain", "CrewAI", "Groq", "Vercel AI SDK", "LLM applications", "NLP", "Speech recognition", "Text-to-speech", "Prompt experimentation"],
+        familiar: ["Computer vision", "Retrieval-augmented generation"],
+      },
+      {
+        title: "Product & systems",
+        hands: ["Rapid prototyping", "Interface design", "User journey mapping", "Workflow mapping", "Technical project management"],
+        familiar: [],
+      },
+      {
+        title: "Creative",
+        hands: ["Storytelling", "Scriptwriting", "Content strategy", "Audience research", "YouTube packaging", "Thumbnail strategy"],
+        familiar: [],
+      },
+    ],
+  },
 };
 
 const blog = {
   path: "/blog",
   label: "Blog",
   title: "Writing about everything & nothing",
-  description: `Read what ${person.name} has been up to recently`,
-  // Create new blog posts by adding a new .mdx file to app/blog/posts
-  // All posts will be listed on the /blog route
+  description: `Notes, breakdowns and personal observations from ${person.name}.`,
+  // Create new blog posts by adding a new .mdx file to src/app/blog/posts
 };
 
 const work = {
   path: "/work",
   label: "Work",
-  title: `Projects – ${person.name}`,
-  description: `Design and dev projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /work routes
+  title: `Work – ${person.name}`,
+  description: `Products, platforms, web experiences and storytelling work by ${person.name}: from creator-economy software to research for some of the biggest YouTubers in the Arab world.`,
+  // Projects live in src/app/work/projects as .mdx files. See CONTENT_GUIDE.md.
+  // Filter order. A filter only appears if at least one project uses it.
+  categories: ["Products & Platforms", "Creative Technology", "Storytelling", "Web Experiences"],
+};
+
+const lab = {
+  path: "/lab",
+  label: "Lab",
+  title: `The Lab – ${person.name}`,
+  heading: "The Lab",
+  description:
+    "Small experiments, questionable ideas and things I learned by building them: AI prototypes, browser-based machine learning and creative coding.",
+  intro: [
+    "Sometimes I build things because I need them.",
+    "Sometimes I build things because I want to know if they'll work.",
+    "This is where most of the second category ends up.",
+  ],
+  // Experiments live in src/app/lab/projects as .mdx files. See CONTENT_GUIDE.md.
+  // Filter order. A filter only appears if at least one experiment uses it.
+  categories: [
+    "Artificial Intelligence",
+    "Creative Coding",
+    "Computer Vision",
+    "Voice & Audio",
+    "Web Experiments",
+    "Engineering",
+  ],
+  archive: {
+    title: "Before I got distracted by AI",
+    description: "University and engineering projects from the archives.",
+  },
 };
 
 const gallery = {
@@ -459,4 +540,4 @@ const gallery = {
   },
 };
 
-export { person, social, newsletter, home, about, blog, work, gallery };
+export { person, social, newsletter, home, about, blog, work, lab, gallery };

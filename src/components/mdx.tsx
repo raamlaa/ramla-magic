@@ -24,6 +24,8 @@ import {
 } from "@once-ui-system/core";
 
 import { ImageComparison } from "./ImageComparison";
+import { ProjectVideo } from "./ProjectVideo";
+import { VoiceVisualizer } from "./lab/VoiceVisualizerLazy";
 
 type CustomLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
@@ -189,6 +191,10 @@ const components = {
   Media,
   SmartLink,
   ImageComparison,
+  // <Video src="/videos/demo.mp4" title="Demo" poster="/images/..." />
+  Video: ProjectVideo,
+  // Lab: interactive voice experiment (loaded only on the page that uses it)
+  VoiceVisualizer,
 };
 
 type CustomMDXProps = MDXRemoteProps & {

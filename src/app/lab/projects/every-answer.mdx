@@ -1,0 +1,43 @@
+---
+title: "EveryAnswer"
+subtitle: "What if a search engine actually answered your question?"
+summary: "An AI answer engine that searches the web, reads the top pages and writes a sourced answer with images, videos and follow-up questions. Built on Developers Digest's open-source answer engine."
+publishedAt: "2024-04-13"
+year: "2024"
+status: "experiment"
+projectType: "Learning project (open-source base)"
+categories: ["Artificial Intelligence", "Web Experiments"]
+stack: ["Next.js 14", "TypeScript", "Vercel AI SDK", "Groq (Mixtral 8x7B)", "LangChain.js", "OpenAI embeddings", "Brave Search API", "Serper", "Cheerio", "Tailwind CSS"]
+video: "/videos/lab/every-answer.mp4"
+github: "https://github.com/raamlaa/llm-every-answer"
+order: 3
+contribution: "Set it up end to end: API keys and services, configuration, branding, deployment and the demo recording. The architecture and nearly all of the code come from the open-source project credited below."
+credits: "Based on llm-answer-engine by Developers Digest (github.com/developersdigest/llm-answer-engine)."
+related: ["paint-my-mood", "research-agents"]
+---
+
+## The question
+
+Search gives you ten links and leaves the reading to you. Answer engines read the links for you. What actually happens between typing a question and getting a paragraph back? To find out, I set up a well-known open-source answer engine with my own keys and services, ran it, and read through how it works.
+
+## How it works
+
+When you ask a question, one server action fires several things at once:
+
+1. **Brave Search** for web results and images
+2. **Serper** for related videos
+3. a **function-calling** step that decides whether the question needs something special, like a map of places, shopping results or a stock chart
+
+Then the interesting part. The top pages are fetched and stripped down to plain text with Cheerio. LangChain.js splits them into chunks and embeds them with OpenAI's `text-embedding-3-small`, and the chunks most similar to your question go to **Mixtral running on Groq**. The answer streams back while the sources, images and videos fill in around it, and the model writes three follow-up questions.
+
+## Watch it
+
+The demo video is above. The original live deployment is no longer running, so the video is the best way to see it.
+
+## What the architecture shows
+
+- **Retrieval is most of the work.** The model is the last step. Most of the code decides which text it gets to see.
+- **Everything runs in parallel.** Searches, function calling and page scraping are fired at once so the answer can start streaming as early as possible.
+- **Mixing media is a layout problem.** Answers, sources, images, videos and follow-ups all compete for one screen.
+
+{/* TODO(ramla): add one or two of your own takeaways from building this — what surprised you, what broke. Only things you actually experienced. */}

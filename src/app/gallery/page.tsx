@@ -1,15 +1,10 @@
 import { Column, Text, Meta, Schema } from "@once-ui-system/core";
+import { pageMetadata } from "@/components/seo";
 import { baseURL, gallery as galleryContent, person } from "@/resources";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 
 export async function generateMetadata() {
-  return Meta.generate({
-    title: galleryContent.title,
-    description: galleryContent.description,
-    baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(galleryContent.title)}`,
-    path: galleryContent.path,
-  });
+  return pageMetadata({ title: galleryContent.title, description: galleryContent.description, path: galleryContent.path });
 }
 
 export default function Gallery() {

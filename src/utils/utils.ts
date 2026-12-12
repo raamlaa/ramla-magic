@@ -1,6 +1,11 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { notFound } from "next/navigation";
+import type { ProjectCardData, ProjectStatus } from "./projectTypes";
+
+export { statusLabels } from "./projectTypes";
+export type { ProjectCardData, ProjectStatus } from "./projectTypes";
 
 type Team = {
   name: string;
@@ -9,7 +14,14 @@ type Team = {
   linkedIn: string;
 };
 
-type Metadata = {
+export type Collaborator = {
+  name: string;
+  url?: string;
+  note?: string;
+};
+
+export type Metadata = {
+  // Original fields (blog posts and work case studies)
   title: string;
   publishedAt: string;
   summary: string;
@@ -20,9 +32,41 @@ type Metadata = {
   team: Team[];
   link?: string;
   comparison?: boolean;
+
+  // Extended project fields. All optional.
+  subtitle?: string;
+  categories: string[];
+  company?: string;
+  role?: string;
+  year?: string;
+  status?: ProjectStatus;
+  projectType?: string;
+  contribution?: string;
+  collaborators: Collaborator[];
+  credits?: string;
+  stack: string[];
+  video?: string;
+  videoPoster?: string;
+  github?: string;
+  demo?: string;
+  url?: string;
+  featured: boolean;
+  published: boolean;
+  order?: number;
+  related: string[];
+  archive: boolean;
+  seoTitle?: string;
+  seoDescription?: string;
 };
 
-import { notFound } from "next/navigation";
+export type Post = {
+  metadata: Metadata;
+  slug: string;
+  content: string;
+};
+
+/** Drafts are only visible while running `npm run dev`. */
+export const showDrafts = process.env.NODE_ENV === "development";
 
 function getMDXFiles(dir: string) {
   if (!fs.existsSync(dir)) {
@@ -31,6 +75,10 @@ function getMDXFiles(dir: string) {
 
   return fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx");
 }
+
+const asArray = <T,>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : []);
+const asString = (value: unknown): string | undefined =>
+  value === undefined || value === null || value === "" ? undefined : String(value);
 
 function readMDXFile(filePath: string) {
   if (!fs.existsSync(filePath)) {
@@ -45,18 +93,43 @@ function readMDXFile(filePath: string) {
     publishedAt: data.publishedAt,
     summary: data.summary || "",
     image: data.image || "",
-    images: data.images || [],
+    images: asArray<string>(data.images),
     tag: data.tag || "",
-    tags: data.tags || [],
-    team: data.team || [],
+    tags: asArray<string>(data.tags),
+    team: asArray<Team>(data.team),
     link: data.link || "",
     comparison: data.comparison || false,
+
+    subtitle: asString(data.subtitle),
+    categories: asArray<string>(data.categories),
+    company: asString(data.company),
+    role: asString(data.role),
+    year: asString(data.year),
+    status: asString(data.status) as ProjectStatus | undefined,
+    projectType: asString(data.projectType),
+    contribution: asString(data.contribution),
+    collaborators: asArray<Collaborator>(data.collaborators),
+    credits: asString(data.credits),
+    stack: asArray<string>(data.stack),
+    video: asString(data.video),
+    videoPoster: asString(data.videoPoster),
+    github: asString(data.github),
+    demo: asString(data.demo),
+    url: asString(data.url),
+    featured: data.featured === true,
+    // Anything not explicitly marked `published: false` is published.
+    published: data.published !== false,
+    order: typeof data.order === "number" ? data.order : undefined,
+    related: asArray<string>(data.related),
+    archive: data.archive === true,
+    seoTitle: asString(data.seoTitle),
+    seoDescription: asString(data.seoDescription),
   };
 
   return { metadata, content };
 }
 
-function getMDXData(dir: string) {
+function getMDXData(dir: string): Post[] {
   const mdxFiles = getMDXFiles(dir);
   return mdxFiles.map((file) => {
     const { metadata, content } = readMDXFile(path.join(dir, file));
@@ -70,7 +143,77 @@ function getMDXData(dir: string) {
   });
 }
 
-export function getPosts(customPath = ["", "", "", ""]) {
+/**
+ * Reads every .mdx file in a folder. Drafts (`published: false`) are left out
+ * of production builds, so they never reach a route, the sitemap or a client bundle.
+ */
+export function getPosts(customPath = ["", "", "", ""], options: { includeDrafts?: boolean } = {}) {
+  const includeDrafts = options.includeDrafts ?? showDrafts;
   const postsDir = path.join(process.cwd(), ...customPath);
-  return getMDXData(postsDir);
+  return getMDXData(postsDir).filter((post) => includeDrafts || post.metadata.published);
+}
+
+/* ------------------------------------------------------------------ */
+/* Projects: work case studies and lab experiments                     */
+/* ------------------------------------------------------------------ */
+
+export type { Collection } from "./projectTypes";
+import type { Collection } from "./projectTypes";
+
+const collectionPaths: Record<Collection, string[]> = {
+  work: ["src", "app", "work", "projects"],
+  lab: ["src", "app", "lab", "projects"],
+};
+
+/** `order` first (lowest wins), then newest `publishedAt`. */
+export function sortProjects(posts: Post[]) {
+  return [...posts].sort((a, b) => {
+    const ao = a.metadata.order ?? Number.POSITIVE_INFINITY;
+    const bo = b.metadata.order ?? Number.POSITIVE_INFINITY;
+    if (ao !== bo) return ao - bo;
+    return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+  });
+}
+
+export function getProjects(collection: Collection, options: { includeDrafts?: boolean } = {}) {
+  return sortProjects(getPosts(collectionPaths[collection], options));
+}
+
+export function getProject(collection: Collection, slug: string) {
+  return getProjects(collection).find((post) => post.slug === slug);
+}
+
+/** A project has its own page when its MDX file has a body. */
+export const hasDetailPage = (post: Post) => post.content.trim().length > 0;
+
+export function toCardData(post: Post, collection: Collection): ProjectCardData {
+  const detail = hasDetailPage(post);
+  const externalLink = post.metadata.link || post.metadata.url || post.metadata.demo || post.metadata.github;
+  return {
+    slug: post.slug,
+    collection,
+    href: detail || !externalLink ? `/${collection}/${post.slug}` : externalLink,
+    external: !detail && Boolean(externalLink),
+    title: post.metadata.title,
+    subtitle: post.metadata.subtitle,
+    summary: post.metadata.summary,
+    images: post.metadata.images,
+    comparison: post.metadata.comparison ?? false,
+    tag: post.metadata.tag,
+    tags: post.metadata.tags ?? [],
+    categories: post.metadata.categories,
+    status: post.metadata.status,
+    year: post.metadata.year,
+    stack: post.metadata.stack,
+    draft: !post.metadata.published,
+  };
+}
+
+/** Looks a slug up in work first, then the lab. Used for related projects and the homepage. */
+export function findProjectAnywhere(slug: string): ProjectCardData | undefined {
+  for (const collection of ["work", "lab"] as Collection[]) {
+    const post = getProject(collection, slug);
+    if (post) return toCardData(post, collection);
+  }
+  return undefined;
 }
