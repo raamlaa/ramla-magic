@@ -1,7 +1,10 @@
-import { Column } from "@once-ui-system/core";
 import { home } from "@/resources";
-import { HeroSection } from "@/components/home/HeroSection";
-import { SelectedWork } from "@/components/home/SelectedWork";
+import { Hero } from "@/components/home/Hero";
+import { Collaborators } from "@/components/home/Collaborators";
+import { Intro } from "@/components/home/Intro";
+import { Showcase } from "@/components/home/Showcase";
+import { LabSection } from "@/components/home/LabSection";
+import { OutsideCode } from "@/components/home/OutsideCode";
 import { JsonLd, pageMetadata, PageSchema, personJsonLd } from "@/components/seo";
 import { getProjects } from "@/utils/utils";
 
@@ -10,17 +13,19 @@ export async function generateMetadata() {
 }
 
 export default function Home() {
-  const labCount = getProjects("lab").filter(
-    (p) => p.metadata.published && !p.metadata.archive,
-  ).length;
+  const labCount = getProjects("lab").filter((p) => p.metadata.published && !p.metadata.archive).length;
 
   return (
-    <Column fillWidth horizontal="center" vertical="center">
+    <div className="rz-home">
       <PageSchema title={home.title} description={home.description} path={home.path} />
       <JsonLd id="person" data={personJsonLd()} />
 
-      <HeroSection labCount={labCount} />
-      <SelectedWork />
-    </Column>
+      <Hero />
+      <Collaborators />
+      <Intro />
+      <Showcase />
+      <LabSection count={labCount} />
+      <OutsideCode />
+    </div>
   );
 }

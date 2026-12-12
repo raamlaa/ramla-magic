@@ -12,6 +12,8 @@ import {
 import Image from "next/image";
 import { ImageComparison } from "./ImageComparison";
 import { TypographicCover } from "./TypographicCover";
+import { ProjectPreview } from "./previews";
+import { hasPreview } from "./previewSlugs";
 
 interface ProjectCardProps {
   href: string;
@@ -34,6 +36,8 @@ interface ProjectCardProps {
   draft?: boolean;
   /** Heading level for the title: h2 on index pages, h3 under a section heading. */
   headingAs?: "h2" | "h3";
+  /** Used to look up a live preview when the project has no images. */
+  slug?: string;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -52,7 +56,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   coverLabel,
   draft = false,
   headingAs = "h3",
+  slug,
 }) => {
+  const livePreview = images.length === 0 && hasPreview(slug);
+  // A typographic cover carries the description, so the body doesn't repeat it.
+  const typographic = images.length === 0 && !livePreview;
   const target = content === undefined ? href : content.trim() ? href : link || href;
   return (
     <SmartLink
@@ -75,7 +83,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         }}
         className="project-card"
       >
-        {images.length === 0 && <TypographicCover title={title} eyebrow={coverLabel} />}
+        {livePreview && slug && <ProjectPreview slug={slug} className="rz-previewbox--card" />}
+        {typographic && <TypographicCover title={title} text={description} eyebrow={coverLabel} />}
         {images.length > 0 && (
           comparison && images.length >= 2 ? (
             <ImageComparison
@@ -130,7 +139,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               {title}
             </Heading>
           )}
-          {description?.trim() && (
+          {!typographic && description?.trim() && (
             <Text 
               wrap="balance" 
               variant="body-default-s" 

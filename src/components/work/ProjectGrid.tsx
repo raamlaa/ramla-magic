@@ -91,6 +91,7 @@ export function ProjectGrid({
               coverLabel={project.categories[0]}
               draft={project.draft}
               headingAs="h2"
+              slug={project.slug}
             />
           ))}
         </Grid>

@@ -15,7 +15,7 @@ export default function Lab() {
   const archive = all.filter((p) => p.metadata.archive);
 
   return (
-    <Column maxWidth="m" fillWidth gap="xl">
+    <Column maxWidth="l" fillWidth gap="xl">
       <PageSchema title={lab.title} description={lab.description} path={lab.path} />
 
       <Column gap="16" paddingX="l">

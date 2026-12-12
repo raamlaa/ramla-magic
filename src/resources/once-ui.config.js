@@ -28,12 +28,14 @@ const protectedRoutes = {
 };
 
 // Import and set font for each variant
-import { Geist } from "next/font/google";
-import { Geist_Mono } from "next/font/google";
+import { Archivo, Geist, Geist_Mono } from "next/font/google";
 
-const heading = Geist({
+// Display face: Archivo is a grotesk with a width axis, so headlines can be set
+// condensed and heavy while staying in the same family.
+const heading = Archivo({
   variable: "--font-heading",
   subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -64,7 +66,7 @@ const fonts = {
 
 // default customization applied to the HTML in the main layout.tsx
 const style = {
-  theme: "light", // dark | light | system
+  theme: "dark", // dark | light | system
   neutral: "gray", // sand | gray | slate | custom
   brand: "blue", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
   accent: "cyan", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
@@ -98,7 +100,7 @@ const effects = {
     radius: 100,
   },
   gradient: {
-    display: true,
+    display: false,
     opacity: 30,
     x: 50,
     y: 50,
@@ -109,7 +111,7 @@ const effects = {
     colorEnd: "accent-background-strong",
   },
   dots: {
-    display: true,
+    display: false,
     opacity: 30,
     size: "2",
     color: "brand-background-strong",

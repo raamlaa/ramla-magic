@@ -15,6 +15,8 @@ import { CustomMDX, ScrollToHash } from "@/components";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectVideo } from "@/components/ProjectVideo";
 import { TypographicCover } from "@/components/TypographicCover";
+import { ProjectPreview } from "@/components/previews";
+import { hasPreview } from "@/components/previewSlugs";
 import { JsonLd, PageSchema, projectJsonLd } from "@/components/seo";
 import { formatDate } from "@/utils/formatDate";
 import {
@@ -146,10 +148,10 @@ export function CaseStudy({ post, collection }: { post: Post; collection: Collec
               alt={`${m.title} cover image`}
               src={cover}
             />
+          ) : hasPreview(post.slug, "hero") ? (
+            <ProjectPreview slug={post.slug} className="rz-previewbox--hero" />
           ) : (
-            <div style={{ borderRadius: "var(--radius-l)", overflow: "hidden", border: "1px solid var(--neutral-alpha-medium)" }}>
-              <TypographicCover title={m.title} eyebrow={m.categories[0]} size="hero" />
-            </div>
+            <TypographicCover title={m.title} text={m.summary} eyebrow={m.categories[0]} size="hero" />
           )}
         </Column>
       )}
@@ -260,6 +262,7 @@ export function CaseStudy({ post, collection }: { post: Post; collection: Collec
                 images={p.images}
                 title={p.title}
                 description={p.subtitle || p.summary}
+                slug={p.slug}
                 meta={cardMeta(p)}
                 coverLabel={p.categories[0]}
                 draft={p.draft}
