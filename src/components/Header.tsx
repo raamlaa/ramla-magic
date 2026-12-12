@@ -12,6 +12,7 @@ import {
   about,
   blog,
   work,
+  lab,
   gallery,
 } from "@/resources";
 import { ThemeToggle } from "./ThemeToggle";
@@ -86,6 +87,7 @@ export const Header = () => {
         data-border="rounded"
       >
         <Flex
+          className="s-flex-hide"
           paddingLeft="12"
           fillWidth
           vertical="center"
@@ -115,6 +117,7 @@ export const Header = () => {
                 <ToggleButton
                   prefixIcon="home"
                   href="/"
+                  aria-label="Home"
                   selected={pathname === "/"}
                 />
               )}
@@ -131,6 +134,7 @@ export const Header = () => {
                   <ToggleButton
                     className="s-flex-show"
                     prefixIcon="person"
+                    aria-label={about.label}
                     href="/about"
                     selected={pathname === "/about"}
                   />
@@ -148,8 +152,27 @@ export const Header = () => {
                   <ToggleButton
                     className="s-flex-show"
                     prefixIcon="grid"
+                    aria-label={work.label}
                     href="/work"
                     selected={pathname.startsWith("/work")}
+                  />
+                </>
+              )}
+              {routes["/lab"] && (
+                <>
+                  <ToggleButton
+                    className="s-flex-hide"
+                    prefixIcon="lab"
+                    href="/lab"
+                    label={lab.label}
+                    selected={pathname.startsWith("/lab")}
+                  />
+                  <ToggleButton
+                    className="s-flex-show"
+                    prefixIcon="lab"
+                    href="/lab"
+                    aria-label={lab.label}
+                    selected={pathname.startsWith("/lab")}
                   />
                 </>
               )}
@@ -165,6 +188,7 @@ export const Header = () => {
                   <ToggleButton
                     className="s-flex-show"
                     prefixIcon="book"
+                    aria-label={blog.label}
                     href="/blog"
                     selected={pathname.startsWith("/blog")}
                   />
@@ -182,6 +206,7 @@ export const Header = () => {
                   <ToggleButton
                     className="s-flex-show"
                     prefixIcon="gallery"
+                    aria-label={gallery.label}
                     href="/gallery"
                     selected={pathname.startsWith("/gallery")}
                   />
@@ -196,7 +221,7 @@ export const Header = () => {
             </Flex>
           </Flex>
         </Flex>
-        <Flex fillWidth horizontal="end" vertical="center">
+        <Flex className="s-flex-hide" fillWidth horizontal="end" vertical="center">
           <Flex
             paddingRight="12"
             horizontal="end"
@@ -205,7 +230,7 @@ export const Header = () => {
             gap="20"
           >
             <Flex className="s-flex-hide">
-              {display.time && <TimeDisplay timeZone={person.location} />}
+              {display.time && <TimeDisplay timeZone={person.timeZone} />}
             </Flex>
           </Flex>
         </Flex>

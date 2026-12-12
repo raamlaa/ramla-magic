@@ -1,0 +1,36 @@
+---
+title: "Counting What's in a Photo"
+subtitle: "Upload a picture and a pretrained model counts the people, dogs and other objects in it."
+summary: "A Next.js app that runs Facebook's DETR object detection model through Transformers.js on the server and returns a count of what it finds."
+publishedAt: "2024-04-04"
+year: "2024"
+status: "experiment"
+projectType: "Personal experiment"
+categories: ["Computer Vision", "Artificial Intelligence"]
+stack: ["Next.js 14", "TypeScript", "Transformers.js", "DETR (ResNet-50)", "UploadThing", "Tailwind CSS"]
+github: "https://github.com/raamlaa/huggingface-object-detection"
+order: 6
+related: ["paint-my-mood", "free-scribe"]
+---
+
+## The question
+
+What does it take to put a pretrained vision model behind your own interface?
+
+## How it works
+
+1. You pick an image file.
+2. It's uploaded with UploadThing.
+3. An API route runs the `detr-resnet-50` object detection model through Transformers.js on the server.
+4. Every object detected with more than 85% confidence is counted by label.
+5. The page shows your image and the result, for example "person: 3, dog: 1".
+
+## The threshold is a product decision
+
+The model returns a confidence score for everything it thinks it sees. The app only counts detections above 85%. Lower, and it starts counting things that aren't there. Higher, and it misses real objects. That one number decides what the user sees.
+
+## Limitations
+
+It counts, but it doesn't show where things are. Drawing the bounding boxes would be the obvious next step. It also works on uploaded photos only, not a live camera.
+
+{/* TODO(ramla): the README screenshot uses an iStock comp image as the input photo, so it isn't used here. Add a screenshot with your own photo. */}

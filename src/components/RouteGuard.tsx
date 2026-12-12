@@ -10,56 +10,48 @@ interface RouteGuardProps {
 	children: React.ReactNode;
 }
 
+const dynamicRoutes = ["/blog", "/work", "/lab"] as const;
+
+function isRouteEnabled(pathname: string | null) {
+  if (!pathname) return false;
+  if (pathname in routes) {
+    return routes[pathname as keyof typeof routes];
+  }
+  return dynamicRoutes.some((route) => pathname.startsWith(route) && routes[route]);
+}
+
 const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   const pathname = usePathname();
-  const [isRouteEnabled, setIsRouteEnabled] = useState(false);
-  const [isPasswordRequired, setIsPasswordRequired] = useState(false);
+  // Worked out synchronously so ordinary pages render on the server, with their
+  // content and structured data in the HTML. Only protected routes wait for a check.
+  const routeEnabled = isRouteEnabled(pathname);
+  const isPasswordRequired = Boolean(
+    pathname && protectedRoutes[pathname as keyof typeof protectedRoutes],
+  );
   const [password, setPassword] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [error, setError] = useState<string | undefined>(undefined);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(isPasswordRequired);
 
   useEffect(() => {
-    const performChecks = async () => {
-      setLoading(true);
-      setIsRouteEnabled(false);
-      setIsPasswordRequired(false);
-      setIsAuthenticated(false);
-
-      const checkRouteEnabled = () => {
-        if (!pathname) return false;
-
-        if (pathname in routes) {
-          return routes[pathname as keyof typeof routes];
-        }
-
-        const dynamicRoutes = ["/blog", "/work"] as const;
-        for (const route of dynamicRoutes) {
-          if (pathname?.startsWith(route) && routes[route]) {
-            return true;
-          }
-        }
-
-        return false;
-      };
-
-      const routeEnabled = checkRouteEnabled();
-      setIsRouteEnabled(routeEnabled);
-
-      if (protectedRoutes[pathname as keyof typeof protectedRoutes]) {
-        setIsPasswordRequired(true);
-
-        const response = await fetch("/api/check-auth");
-        if (response.ok) {
-          setIsAuthenticated(true);
-        }
-      }
-
+    setIsAuthenticated(false);
+    if (!isPasswordRequired) {
       setLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setLoading(true);
+    fetch("/api/check-auth")
+      .then((response) => {
+        if (!cancelled && response.ok) setIsAuthenticated(true);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
     };
-
-    performChecks();
-  }, [pathname]);
+  }, [pathname, isPasswordRequired]);
 
   const handlePasswordSubmit = async () => {
     const response = await fetch("/api/authenticate", {
@@ -84,9 +76,9 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
     );
   }
 
-  if (!isRouteEnabled) {
-		return <NotFound />;
-	}
+  if (!routeEnabled) {
+    return <NotFound />;
+  }
 
   if (isPasswordRequired && !isAuthenticated) {
     return (

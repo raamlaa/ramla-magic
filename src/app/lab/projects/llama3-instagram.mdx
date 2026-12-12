@@ -1,0 +1,39 @@
+---
+title: "An AI Marketing Team, Running on Llama 3"
+subtitle: "Five agents, one product, one Instagram ad."
+summary: "Two CrewAI crews research a product and its competitors, write Instagram ad copy and describe the photo to shoot. Adapted from the official CrewAI Instagram example to run Llama 3 on Groq."
+publishedAt: "2024-05-01"
+year: "2024"
+status: "experiment"
+projectType: "Learning project (open-source base)"
+categories: ["Artificial Intelligence"]
+stack: ["Python", "CrewAI", "Groq (Llama 3 8B)", "LangChain", "Serper", "Poetry"]
+github: "https://github.com/raamlaa/llama3-instagram"
+order: 8
+contribution: "Moved the example from a local Ollama model to Llama 3 on Groq, with rate limiting."
+credits: "Adapted from the instagram_post example in crewAIInc/crewAI-examples."
+related: ["research-agents", "every-answer"]
+---
+
+## The question
+
+I've written a lot of hooks and captions by hand. What happens when a team of agents tries?
+
+## How it works
+
+The product is hardcoded (a temperature-controlled coffee mug), and two crews run one after the other.
+
+**The copy crew:**
+
+- a Lead Market Analyst researches the product and its competitors
+- a Chief Marketing Strategist shapes the campaign
+- a Creative Content Creator writes the Instagram ad copy
+
+**The visual crew:**
+
+- a Senior Photographer describes the shot to take, written as a Midjourney prompt
+- a Chief Creative Director reviews it
+
+All of them run on **Llama 3 (8B) through Groq**, with the crews capped at one request per minute to stay inside Groq's rate limits.
+
+{/* TODO(ramla): add one or two of your own takeaways from building this — what surprised you, what broke. Only things you actually experienced. */}

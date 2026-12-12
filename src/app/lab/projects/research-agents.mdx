@@ -1,0 +1,39 @@
+---
+title: "A Team of AI Research Assistants"
+subtitle: "Can a group of AI agents prepare you for a meeting?"
+summary: "Four CrewAI agents research the people you're meeting, the industry and the angles to take, then write you a briefing. Adapted from the official CrewAI meeting-prep example, with a Streamlit interface."
+publishedAt: "2024-03-28"
+year: "2024"
+status: "experiment"
+projectType: "Learning project (open-source base)"
+categories: ["Artificial Intelligence"]
+stack: ["Python", "CrewAI", "LangChain", "OpenAI", "Serper", "Streamlit"]
+github: "https://github.com/raamlaa/plan-brief-research-agents"
+order: 7
+contribution: "Built the Streamlit interface and swapped the search tooling to Serper. The agents and tasks follow the official example credited below."
+credits: "Adapted from the prep-for-a-meeting example in crewAIInc/crewAI-examples."
+related: ["llama3-instagram", "every-answer"]
+---
+
+## The question
+
+Preparing for a meeting usually means a pile of tabs about the people and the company. Could a small team of agents do that research for you?
+
+## The team
+
+You enter the participants' emails, the meeting context and your objective. Then four agents work through it. Each one can search the web with Serper:
+
+| Agent | Job |
+| --- | --- |
+| Research Specialist | finds out who the participants are |
+| Industry Analyst | looks at the industry and current trends |
+| Meeting Strategy Advisor | suggests talking points and questions |
+| Briefing Coordinator | pulls everything into one briefing |
+
+The first two run at the same time. The last two build on their results. The briefing appears in the app and you can download it as a markdown file.
+
+## Limitations
+
+Research about real people is the risky part. Language-model agents can mix up people with similar names and fill gaps with plausible guesses, so every claim in a briefing like this needs checking before you rely on it.
+
+{/* TODO(ramla): add one or two of your own takeaways from building this — what surprised you, what broke. Only things you actually experienced. */}

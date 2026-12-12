@@ -1,0 +1,48 @@
+---
+title: "What does your voice look like?"
+subtitle: "A small creative coding experiment that turns sound into moving rings."
+summary: "Talk, hum or clap, and the browser draws what it hears. Web Audio frequency analysis on a canvas, running entirely on your device."
+publishedAt: "2026-12-12"
+year: "2026"
+status: "experiment"
+projectType: "Personal experiment"
+categories: ["Creative Coding", "Voice & Audio", "Web Experiments"]
+stack: ["Web Audio API", "Canvas 2D", "React", "TypeScript"]
+order: 1
+featured: true
+contribution: "Concept, interaction and visual direction. The code was pair-written with an AI coding assistant (Claude Code) while I was updating this site."
+related: ["free-scribe", "ai-bff"]
+---
+
+## The question
+
+I spend a lot of time around video, where sound is half the story and almost never seen. So: what would a voice look like if you could watch it?
+
+## Try it
+
+<VoiceVisualizer />
+
+## How it works
+
+The microphone stream goes into a Web Audio `AnalyserNode`, which splits the sound into 128 frequency bands about sixty times a second. Each frame, those bands bend three rings drawn on a canvas:
+
+- the inner ring follows the low frequencies, where most of a speaking voice lives
+- the outer rings follow the higher ones, so a clap or an "s" sound ripples outward
+- the centre swells with overall loudness
+
+The spectrum is mirrored around each ring so the shape stays symmetrical, and every frame is painted over the last one at low opacity, which is where the trails come from. The colours are read from the site's own theme, so it changes with light and dark mode.
+
+## Things I cared about
+
+- **Nothing leaves your device.** The audio is analysed and thrown away frame by frame. There is no recorder and no upload, and the microphone is released when you press stop or leave the page.
+- **It works without a microphone.** The simulated voice generates a fake spectrum from a few drifting harmonics, so people who would rather not share a mic still get to play.
+- **It respects reduced motion.** If your system asks for less motion, the rings stop rotating and only update a few times a second.
+- **It costs nothing until you use it.** The experiment's code is loaded only on this page.
+
+## Limitations
+
+It's not listening for words or emotions. It only sees how much energy there is at each frequency. The "strongest frequency" readout is the loudest band, which is not quite the same as the pitch you'd hear.
+
+## What I'd try next
+
+Mapping actual pitch (not just the loudest band) to colour, and seeing whether two people talking at once produce shapes you can tell apart.

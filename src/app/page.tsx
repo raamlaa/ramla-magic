@@ -1,30 +1,26 @@
-"use client";
-
-import React from "react";
-
-import { Column, Schema } from "@once-ui-system/core";
-import { home, about, person, baseURL } from "@/resources";
+import { Column } from "@once-ui-system/core";
+import { home } from "@/resources";
 import { HeroSection } from "@/components/home/HeroSection";
+import { SelectedWork } from "@/components/home/SelectedWork";
+import { JsonLd, pageMetadata, PageSchema, personJsonLd } from "@/components/seo";
+import { getProjects } from "@/utils/utils";
+
+export async function generateMetadata() {
+  return pageMetadata({ title: home.title, description: home.description, path: home.path });
+}
 
 export default function Home() {
+  const labCount = getProjects("lab").filter(
+    (p) => p.metadata.published && !p.metadata.archive,
+  ).length;
+
   return (
     <Column fillWidth horizontal="center" vertical="center">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        path={home.path}
-        title={home.title}
-        description={home.description}
-        image={`/api/og/generate?title=${encodeURIComponent(home.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
-      />
+      <PageSchema title={home.title} description={home.description} path={home.path} />
+      <JsonLd id="person" data={personJsonLd()} />
 
-      {/* Hero Section Only */}
-      <HeroSection />
+      <HeroSection labCount={labCount} />
+      <SelectedWork />
     </Column>
   );
 }

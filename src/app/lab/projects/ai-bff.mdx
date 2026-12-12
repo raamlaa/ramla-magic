@@ -1,0 +1,44 @@
+---
+title: "AI BFF"
+subtitle: "What happens when you give a chatbot a voice?"
+summary: "A voice loop in Python: speak, get transcribed, get an answer from GPT-3.5, hear it read back. My first time wiring speech recognition, a language model and text-to-speech together."
+publishedAt: "2023-10-20"
+year: "2023"
+status: "experiment"
+projectType: "Personal experiment"
+categories: ["Artificial Intelligence", "Voice & Audio"]
+stack: ["Python", "OpenAI API (GPT-3.5 Turbo)", "SpeechRecognition", "Google speech-to-text", "gTTS", "playsound"]
+video: "/videos/lab/ai-bff.mp4"
+github: "https://github.com/raamlaa/ai-bff"
+order: 5
+related: ["free-scribe", "what-does-your-voice-look-like"]
+---
+
+## The question
+
+Typing to a chatbot feels like filling in a form. What changes when you can just talk to it, and it talks back?
+
+## How it works
+
+It's a small Python script that runs in a loop:
+
+1. **Listen.** The SpeechRecognition library records from the microphone and sends the audio to Google's speech-to-text.
+2. **Think.** The transcript is added to the running conversation and sent to OpenAI's GPT-3.5 Turbo, with a system prompt asking it to be a friendly best friend.
+3. **Speak.** The reply becomes audio with Google Text-to-Speech (gTTS) and is played back.
+4. Listen again.
+
+Because the whole conversation is sent each time, it remembers what you said earlier in the session.
+
+## Watch it
+
+The demo video is above.
+
+## The catch: latency
+
+Each step waits for the one before it: speech-to-text, then the model, then text-to-speech, then playback. Three services in a row add up, which is exactly why voice products work so hard on latency.
+
+{/* TODO(ramla): add one or two of your own takeaways from building this — what surprised you, what broke. Only things you actually experienced. */}
+
+## Limitations
+
+It's a command-line script, not an app. It uses OpenAI's older chat API, and it needs your own API key to run.

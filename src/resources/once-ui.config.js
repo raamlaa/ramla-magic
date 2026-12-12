@@ -1,16 +1,18 @@
-import { home } from "./content";
+import { home, person } from "./content";
 
-// IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
-const baseURL = "https://demo.magic-portfolio.com";
+// Canonical domain, used for SEO in meta tags, schema, sitemap and robots
+const baseURL = "https://ramla.cc";
 
+// Routes listed here are enabled and included in the sitemap.
+// Navigation order is defined in components/Header.tsx.
 const routes = {
   "/": true,
   "/about": true,
   "/work": true,
+  "/lab": true,
   "/blog": true,
   "/gallery": true,
   "/rate-card": true,
-  "/studio": true,
 };
 
 const display = {
@@ -173,20 +175,21 @@ const mailchimp = {
   }
 };
 
-// default schema data
+// default schema data (used for Person structured data)
 const schema = {
   logo: "",
-  type: "Organization",
-  name: "Once UI",
+  type: "Person",
+  name: person.name,
+  jobTitle: person.role,
   description: home.description,
-  email: "lorant@once-ui.com",
+  email: person.email,
+  location: person.location,
 };
 
-// social links
+// profiles that represent the same person, used in structured data
 const sameAs = {
-  threads: "https://www.threads.com/@once_ui",
-  linkedin: "https://www.linkedin.com/company/once-ui/",
-  discord: "https://discord.com/invite/5EyAQ4eNdS",
+  github: "https://github.com/raamlaa",
+  linkedin: "https://www.linkedin.com/in/raamlaa/",
 };
 
 export { display, mailchimp, routes, protectedRoutes, baseURL, fonts, style, schema, sameAs, effects, dataStyle };

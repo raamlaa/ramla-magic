@@ -1,3 +1,11 @@
+# ramla.cc
+
+Ramla Azouni's portfolio. Built on [Magic Portfolio by Once UI](https://github.com/once-ui-system/magic-portfolio).
+
+**Updating content?** See [CONTENT_GUIDE.md](CONTENT_GUIDE.md).
+
+---
+
 # **Magic Portfolio by Once UI**
 
 View the [demo here](https://demo.magic-portfolio.com).

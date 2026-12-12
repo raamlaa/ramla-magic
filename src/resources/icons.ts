@@ -12,6 +12,11 @@ import {
   HiOutlineDocument,
   HiOutlineGlobeAsiaAustralia,
   HiOutlineRocketLaunch,
+  HiPlay,
+  HiArrowDownTray,
+  HiMicrophone,
+  HiStop,
+  HiOutlineSparkles,
 } from "react-icons/hi2";
 
 import {
@@ -20,6 +25,7 @@ import {
   PiGridFourDuotone,
   PiBookBookmarkDuotone,
   PiImageDuotone,
+  PiFlaskDuotone,
 } from "react-icons/pi";
 
 import { FaDiscord, FaGithub, FaLinkedin, FaX, FaThreads } from "react-icons/fa6";
@@ -45,7 +51,13 @@ export const iconLibrary: Record<string, IconType> = {
   threads: FaThreads,
   arrowUpRightFromSquare: HiArrowTopRightOnSquare,
   document: HiOutlineDocument,
-  rocket: HiOutlineRocketLaunch
+  rocket: HiOutlineRocketLaunch,
+  lab: PiFlaskDuotone,
+  play: HiPlay,
+  download: HiArrowDownTray,
+  microphone: HiMicrophone,
+  stop: HiStop,
+  sparkles: HiOutlineSparkles,
 };
 
 export type IconLibrary = typeof iconLibrary;

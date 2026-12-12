@@ -1,0 +1,44 @@
+---
+title: "Free Scribe"
+subtitle: "What if transcription and translation happened inside your browser?"
+summary: "Record or upload audio, transcribe it with Whisper and translate it with NLLB, using two machine learning models that run in the browser through Transformers.js. Built following a Smoljames tutorial."
+publishedAt: "2023-10-19"
+year: "2023"
+status: "experiment"
+projectType: "Learning project (tutorial)"
+categories: ["Artificial Intelligence", "Voice & Audio", "Web Experiments"]
+stack: ["React", "Vite", "JavaScript", "Transformers.js", "Whisper (tiny.en)", "NLLB-200 (distilled 600M)", "Web Workers", "Tailwind CSS"]
+images: ["/images/lab/free-scribe.webp"]
+github: "https://github.com/raamlaa/ml-free-scribe"
+demo: "https://ml-free-scribe.vercel.app"
+order: 4
+featured: true
+contribution: "Built it by following the tutorial, then deployed it. The structure and worker setup come from the tutorial."
+credits: "Built following Smoljames's Free Scribe tutorial (github.com/jamezmca/free-scribe)."
+related: ["ai-bff", "what-does-your-voice-look-like"]
+---
+
+## The question
+
+Most transcription tools send your audio to a server. I wanted to see how far you can get when the model comes to the audio instead.
+
+## The experiment
+
+You either record from your microphone or upload an audio file. Then two models run inside the page:
+
+- **Whisper** (the small English model) transcribes the audio, with timestamps for each chunk
+- **NLLB-200**, Meta's translation model, translates the transcript into the language you pick
+
+Both run through Transformers.js, each in its own **web worker**, so the page stays responsive while they work.
+
+## Why it's built this way
+
+- **Workers keep the page alive.** Running a model on the main thread would freeze the interface, so each model gets its own worker and reports progress back to the page.
+- **Loading is part of the experience.** The first run has to download the models before anything happens, so the app shows what it's doing while it waits.
+- **Small models are the trade.** The tiny English Whisper model is light enough to download and run in a browser, at the cost of accuracy on noisy audio.
+
+{/* TODO(ramla): add one or two of your own takeaways from building this — what surprised you, what broke. Only things you actually experienced. */}
+
+## Limitations
+
+It's English-only on the transcription side. Model downloads are large on a phone. And "runs in your browser" describes where the model runs. It isn't a privacy promise I've audited.

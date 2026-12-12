@@ -9,13 +9,13 @@ type Company = {
 const companies: Company[] = [
   { name: "8Flamez", logo: "/images/companies/8Flamez-Text-Logo.webp" },
   { name: "Code Cooperation", logo: "/images/companies/codecooperation.svg" },
-  { name: "Favicon V2", logo: "/images/companies/faviconV2.png" },
-  { name: "Logo 2", logo: "/images/companies/logo-2.png" },
+  { name: "Tunisian Gamers TV", logo: "/images/companies/faviconV2.png" },
+  { name: "TAWA Digital Talents", logo: "/images/companies/logo-2.png" },
   {
-    name: "Masterclass Samy",
+    name: "Samy Chaffai Masterclass",
     logo: "/images/companies/logo-masterclass-samy-white.webp",
   },
-  { name: "Samy", logo: "/images/companies/Samy-Logo.svg" },
+  { name: "Samy Chaffai", logo: "/images/companies/Samy-Logo.svg" },
 ];
 
 export function Companies() {
@@ -123,6 +123,12 @@ export function Companies() {
             }
             to {
               transform: translateX(calc(-50% - 0.5rem));
+            }
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            .companies-track {
+              animation-duration: 80s;
             }
           }
 

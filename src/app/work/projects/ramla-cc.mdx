@@ -1,0 +1,41 @@
+---
+title: "Building My Corner of the Internet"
+subtitle: "This website, and the decisions behind it."
+summary: "How ramla.cc is put together: a Once UI starter turned into a playful personal site, with a morphing hero, floating badges and a content system where every project is just a file."
+publishedAt: "2026-12-12"
+year: "2025–now"
+status: "live"
+projectType: "Personal website"
+categories: ["Web Experiences", "Creative Technology"]
+role: "Design & development"
+stack: ["Next.js 15", "React 19", "TypeScript", "Once UI", "MDX", "Sass", "Vercel"]
+github: "https://github.com/raamlaa/ramla-magic"
+url: "https://ramla.cc"
+order: 11
+credits: "Started from Magic Portfolio by Once UI, an open-source Next.js portfolio template."
+related: ["what-does-your-voice-look-like", "klibbr"]
+---
+
+## Where it started
+
+I didn't start from a blank page. ramla.cc began as **Magic Portfolio**, Once UI's open-source Next.js template, which gave me a design system, light and dark themes and a working blog out of the box. Everything personal came after that.
+
+## The homepage
+
+- **One word, changing.** The giant headline cycles between who I am on different days (Ramla, strategist, creator, builder, storyteller) with a morphing text effect.
+- **Floating badges.** Small tilted labels drift around the headline on a slow float animation. On mobile, only four of them stay so the headline can breathe.
+- **Numbers that count up.** A few honest stats animate in on load.
+- **A logo marquee.** Logos of companies I've worked with scroll past in greyscale and come into colour on hover.
+
+## A site that's mostly files
+
+Every project, experiment and blog post is a single `.mdx` file with a block of settings at the top: title, status, year, category, links, whether it's featured, whether it's a draft. The pages read those files at build time.
+
+That means adding a new experiment is writing one file. Drafts stay out of the production site entirely, and filters only show up when there's something to filter.
+
+## Small things I care about
+
+- **Honest labels.** Every project says what it is: a product in development, an experiment, a tutorial I learned from, or a university project, with credit where the idea came from.
+- **Covers that aren't stock photos.** Projects without screenshots get a typographic cover in the same heavy type as the homepage.
+- **Video that waits.** Demos only load when you press play.
+- **Motion that listens.** The interactive Lab experiment slows down if your system asks for reduced motion.

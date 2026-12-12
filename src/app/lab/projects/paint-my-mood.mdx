@@ -1,0 +1,40 @@
+---
+title: "Paint My Mood"
+subtitle: "Can a machine tell how you're feeling from one sentence?"
+summary: "Type how you feel and the page repaints itself in the colour of the emotions a language model picks up in your words."
+publishedAt: "2024-03-02"
+year: "2024"
+status: "experiment"
+projectType: "Personal experiment"
+categories: ["Artificial Intelligence", "Web Experiments"]
+stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "Hugging Face Inference API", "SamLowe/roberta-base-go_emotions"]
+images: ["/images/lab/paint-my-mood.webp"]
+github: "https://github.com/raamlaa/paint-my-mood"
+demo: "https://paint-my-mood-raamlaa.vercel.app"
+order: 2
+featured: true
+related: ["what-does-your-voice-look-like", "every-answer"]
+---
+
+## The question
+
+Text-classification models can label a sentence with an emotion. What happens when the interface itself reacts to that label, instead of just printing it?
+
+## The experiment
+
+You type into a single text box. A second after you stop typing, the sentence goes to an API route, which sends it to a Hugging Face model trained to recognise 28 emotions. The page then:
+
+- shows the strongest emotions it found as tags
+- repaints the background in a colour mapped to the top one
+
+The full colour map is in the repo's `app/config.ts`.
+
+## The small decision in the code
+
+Classifiers return a score for every label, even the ones that make no sense. Showing all of them would be noise, and showing only the top one overstates how sure the model is. So the app keeps an emotion only if its score is more than half of the one before it. In the screenshot, "I feel like maths is hard for no reason" comes back as annoyance, disapproval, curiosity and sadness.
+
+## Limitations
+
+This is pattern-matching on words, not reading minds. The model was trained on Reddit comments, it doesn't know your tone or your context, and sarcasm confuses it completely. I'd never use something like this to make decisions about a person. It's a mirror for your sentence, not for you.
+
+{/* TODO(ramla): add one or two of your own takeaways from building this — what surprised you, what broke. Only things you actually experienced. */}

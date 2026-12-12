@@ -1,0 +1,29 @@
+---
+title: "Spotting Anomalies in a Live Data Stream"
+subtitle: "A real-time chart that flags the weird points as they arrive."
+summary: "A Streamlit app that simulates a noisy data stream and flags anomalies with a rolling z-score, with sliders to tune how sensitive it is."
+publishedAt: "2024-10-22"
+year: "2024"
+status: "experiment"
+projectType: "Engineering exercise"
+categories: ["Engineering"]
+stack: ["Python", "Streamlit", "NumPy", "Pandas", "Matplotlib"]
+github: "https://github.com/raamlaa/data-stream-anomaly-detection"
+order: 10
+---
+
+## What it does
+
+The app generates a stream of data: a sine wave, plus random noise, plus the occasional sudden spike. It plots the stream live and marks the points that look wrong.
+
+## How it decides what's wrong
+
+For each new point, it looks at a rolling window of recent points and asks how many standard deviations away from their average this one is (its z-score). Past a threshold, it's flagged. Two sliders control the window size and the threshold.
+
+## The trade-off the sliders expose
+
+Anomaly detection is mostly about deciding what "normal" means. A small window reacts fast but flags ordinary noise. A large one is calm but slow to notice real changes. The sliders let you see that trade-off happen live.
+
+## Limitations
+
+The stream is simulated, and a rolling z-score is the simplest method there is. It works well for spikes, but it won't catch slow drift.
