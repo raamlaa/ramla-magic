@@ -62,8 +62,11 @@ export async function GET(request: Request) {
             gap: "5rem",
           }}
         >
+          {/* next/og renders with Satori, which only supports a plain <img>, not next/image. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={baseURL + person.avatar}
+            alt={person.name}
             style={{
               width: "12rem",
               height: "12rem",
