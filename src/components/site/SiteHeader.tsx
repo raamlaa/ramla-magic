@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LogoMark } from "./LogoMark";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -63,9 +64,7 @@ export function SiteHeader() {
     <header className="rz-header" data-scrolled={scrolled || undefined} data-open={open || undefined}>
       <div className="rz-header__bar">
         <Link href="/" className="rz-header__name" aria-label={`${person.name}, home`}>
-          <span className="rz-header__mark" aria-hidden="true">
-            RA
-          </span>
+          <LogoMark className="rz-header__mark" />
           <span className="rz-header__fullname">{person.name}</span>
         </Link>
 

@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { LOGO_POINTS, LOGO_STROKE } from "@/components/site/logoPath";
+
 /**
- * An interactive point cloud that rests as a handwritten R signature.
+ * An interactive point cloud that rests as Ramla's R logo.
  *
- * On load the R is written stroke by stroke, in pen order. The photo is also
+ * On load the R is traced along its neon tube, in one continuous line. The photo is also
  * sampled into the same points (brighter pixels get more points and sit closer
- * to the viewer), so a click can turn the signature into the portrait, and later
+ * to the viewer), so a click can turn the R into the portrait, and later
  * clicks into geometric shapes. Each point is a damped spring pulled toward a
  * target; the pointer pushes nearby points away. A few seconds after a click
  * the R is signed again.
@@ -22,7 +24,7 @@ const FORMATIONS: Formation[] = ["portrait", "sphere", "torus", "wave", "helix"]
 const HOLD_MS = 3200;
 const PORTRAIT_HOLD_MS = 4500;
 // Seconds the pen takes to write the R, on load and when it returns.
-const SIGN_S = 1.5;
+const SIGN_S = 1.8;
 const RESIGN_S = 1.2;
 
 type Props = {
@@ -220,81 +222,37 @@ function sampleImage(img: HTMLImageElement, target: number): Cloud | null {
   return cloud;
 }
 
-/**
- * A handwritten R, as cubic Bézier segments in formation space (x right, y down,
- * roughly -1..1). Strokes are listed in the order a pen would write them: the
- * lead-in and stem, the bowl, the small loop where the bowl meets the stem, the
- * leg with its exit kick, and finally the underline.
- */
-type Pt = [number, number];
-type Seg = [Pt, Pt, Pt, Pt];
-const SIGNATURE: { segs: Seg[]; weight: number }[] = [
-  {
-    weight: 1,
-    segs: [
-      // lead-in hook, then the stem rising to the top
-      [[-0.74, 0.5], [-0.7, 0.68], [-0.5, 0.7], [-0.42, 0.46]],
-      [[-0.42, 0.46], [-0.33, 0.12], [-0.25, -0.42], [-0.16, -0.8]],
-      // bowl: over the top and back to the stem
-      [[-0.16, -0.8], [0.32, -0.98], [0.66, -0.66], [0.44, -0.34]],
-      [[0.44, -0.34], [0.28, -0.1], [-0.06, -0.08], [-0.2, -0.16]],
-      // the little loop where the bowl meets the stem
-      [[-0.2, -0.16], [-0.34, -0.24], [-0.32, -0.02], [-0.08, -0.04]],
-      // leg, kicking out to the right
-      [[-0.08, -0.04], [0.16, -0.04], [0.18, 0.42], [0.42, 0.56]],
-      [[0.42, 0.56], [0.58, 0.66], [0.74, 0.56], [0.84, 0.38]],
-    ],
-  },
-  {
-    // underline, written last and a little lighter
-    weight: 0.55,
-    segs: [[[-0.8, 0.84], [-0.3, 0.76], [0.35, 0.8], [0.86, 0.7]]],
-  },
-];
+// Formation space: the logo (1024 px image units) centred and scaled to about 1.6 tall.
+const LOGO_CX = 505;
+const LOGO_CY = 500;
+const LOGO_SCALE = 1.62 / 620;
 
 type SignaturePath = { x: Float32Array; y: Float32Array; s: Float32Array; total: number };
 let signaturePath: SignaturePath | null = null;
 
-/** Samples the signature into a polyline with cumulative (weighted) arc length. */
+/** The logo's tube centreline in formation space, with cumulative arc length. */
 function getSignaturePath(): SignaturePath {
   if (signaturePath) return signaturePath;
-  const steps = 160;
-  const xs: number[] = [];
-  const ys: number[] = [];
-  const ss: number[] = [];
+  const n = LOGO_POINTS.length;
+  const x = new Float32Array(n);
+  const y = new Float32Array(n);
+  const s = new Float32Array(n);
   let acc = 0;
-  for (const stroke of SIGNATURE) {
-    // Lifting the pen: the first point of a stroke adds no length, so nothing is
-    // placed along the jump from the previous stroke.
-    let penDown = false;
-    for (const [p0, p1, p2, p3] of stroke.segs) {
-      for (let k = 0; k <= steps; k++) {
-        const t = k / steps;
-        const m = 1 - t;
-        const x = m * m * m * p0[0] + 3 * m * m * t * p1[0] + 3 * m * t * t * p2[0] + t * t * t * p3[0];
-        const y = m * m * m * p0[1] + 3 * m * m * t * p1[1] + 3 * m * t * t * p2[1] + t * t * t * p3[1];
-        if (penDown) {
-          const dx = x - xs[xs.length - 1];
-          const dy = y - ys[ys.length - 1];
-          acc += Math.sqrt(dx * dx + dy * dy) * stroke.weight;
-        }
-        penDown = true;
-        xs.push(x);
-        ys.push(y);
-        ss.push(acc);
-      }
-    }
+  for (let i = 0; i < n; i++) {
+    x[i] = (LOGO_POINTS[i][0] - LOGO_CX) * LOGO_SCALE;
+    y[i] = (LOGO_POINTS[i][1] - LOGO_CY) * LOGO_SCALE;
+    if (i) acc += Math.hypot(x[i] - x[i - 1], y[i] - y[i - 1]);
+    s[i] = acc;
   }
-  signaturePath = { x: Float32Array.from(xs), y: Float32Array.from(ys), s: Float32Array.from(ss), total: acc };
+  signaturePath = { x, y, s, total: acc };
   return signaturePath;
 }
 
-/** Makes the signature every point's home, ordered by how far along the pen is. */
+/** Makes the logo every point's home, ordered by how far along the tube it sits. */
 function placeSignature(cloud: Cloud) {
   const path = getSignaturePath();
   const n = cloud.count;
   const last = path.s.length - 1;
-  const nib = -0.6; // pen held at an angle: strokes across it are thicker
   let j = 0;
   for (let i = 0; i < n; i++) {
     const jitter = (cloud.phase[i] / (Math.PI * 2) - 0.5) * 0.8;
@@ -308,8 +266,8 @@ function placeSignature(cloud: Cloud) {
     const dx = path.x[a + 1] - path.x[a];
     const dy = path.y[a + 1] - path.y[a];
     const len = Math.sqrt(dx * dx + dy * dy) || 1;
-    const width = 0.012 + 0.038 * Math.abs(Math.sin(Math.atan2(dy, dx) - nib));
-    // spread across the stroke, denser in the middle
+    // Spread across the tube, denser in the middle so it reads like a lit neon line.
+    const width = ((LOGO_STROKE * LOGO_SCALE) / 2) * 1.1;
     const k = cloud.phase[i] * 3.7;
     const across = (cloud.delay[i] + (k - Math.floor(k)) - 1) * width;
     cloud.hx[i] = x + (-dy / len) * across;
@@ -472,7 +430,7 @@ export default function ParticlePortrait({ src, alt, className, onFormationChang
       tilt.x += (targetTiltX - tilt.x) * 0.06;
       tilt.y += (targetTiltY - tilt.y) * 0.06;
       // A formation slowly spins; the portrait only sways.
-      // Geometric formations slowly spin; the signature and the portrait face the viewer.
+      // Geometric formations slowly spin; the R and the portrait face the viewer.
       const spin = s.formation && s.formation !== "portrait" ? ((now - s.formationStart) / 1000) * 0.6 : 0;
       const ry = tilt.y + spin;
       const cosY = Math.cos(ry);
@@ -714,7 +672,7 @@ export default function ParticlePortrait({ src, alt, className, onFormationChang
           <canvas ref={canvasRef} className="rz-portrait__canvas" aria-hidden="true" />
           <button type="button" className="rz-portrait__hit" onClick={handleActivate}>
             <span className="rz-visually-hidden">
-              A handwritten R signature drawn in particles. Activate to turn the particles into the portrait photo, then into shapes; the signature is written again after a few seconds.
+              Ramla’s R logo drawn in particles. Activate to turn the particles into her portrait photo, then into shapes; the R is drawn again after a few seconds.
             </span>
           </button>
         </>
