@@ -51,7 +51,7 @@ const social = [
 const home = {
   path: "/",
   label: "Home",
-  title: `${person.name} — Creative Technologist & Product Builder`,
+  title: `${person.name} — ${person.role}`,
   description:
     "Creative technologist and computer engineer based in Dubai, building AI experiments, software products and creative experiences for the creator economy. Tech Lead at 8Flamez and Venture Lead at KLIBBR.",
   // Floating hero badges. Keep this to six: on mobile only the 1st, 2nd,
