@@ -19,12 +19,12 @@ export function Intro() {
         </h2>
         <Reveal className="rz-intro__statement">
           <p>
-            I&rsquo;m a computer engineer who somehow ended up working with{" "}
-            <em className="rz-mark">some of the biggest creators</em> in the Arab world.
+            I&rsquo;m a software developer who somehow ended up working with{" "}
+            <em className="rz-mark">some of the biggest creators</em> in the MENA region.
           </p>
           <p>
             Along the way, I started building{" "}
-            <em className="rz-mark">the tools I wished existed.</em>
+            <em className="rz-mark">the tools I wished existed</em> for the creator economy.
           </p>
         </Reveal>
 
