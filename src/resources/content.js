@@ -7,7 +7,7 @@ const person = {
   get name() {
     return `${this.firstName} ${this.lastName}`;
   },
-  role: "Creative Technologist",
+  role: "Tech Lead & Creative Technologist",
   avatar: "/images/avatar.jpg",
   email: "ramlaazouni@outlook.com",
   // Human-readable location, shown in the header and on the About page
