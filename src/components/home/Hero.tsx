@@ -53,9 +53,9 @@ export function Hero() {
 
           <div className="rz-hero__text">
             <p className="rz-hero__role rz-enter" style={{ ["--i" as string]: 4 }}>
-              Creative Technologist
+              Tech Lead
               <br />
-              &amp; Computer Engineer.
+              &amp; Creative Technologist.
             </p>
             <p className="rz-hero__lede rz-enter" style={{ ["--i" as string]: 5 }}>
               I build tools for creators, experiment with AI, and occasionally make things just
