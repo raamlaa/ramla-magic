@@ -22,7 +22,7 @@ export function OutsideCode() {
             Sometimes I touch grass.
           </h2>
           <p className="rz-sechead__aside">
-            Events, travel and the occasional stadium.{" "}
+            Events, travel, the occasional stadium. Gamer the rest of the time.{" "}
             <Link href={gallery.path} className="rz-link rz-link--arrow">
               Gallery
             </Link>

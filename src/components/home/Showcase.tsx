@@ -27,18 +27,6 @@ type Entry = {
 
 const entries: Entry[] = [
   {
-    id: "klibbr",
-    title: "KLIBBR",
-    href: "/work/klibbr",
-    kind: "Creator technology · Product",
-    when: "In development",
-    description:
-      "A platform where short-form editors discover campaigns, create clips and earn from their work.",
-    contribution: "I lead the venture and its technology: product strategy and technical leadership.",
-    layout: "flagship",
-    preview: <KlibbrPreview />,
-  },
-  {
     id: "8flamez-os",
     title: "8Flamez OS",
     href: "/work/8flamez-os",
@@ -46,9 +34,21 @@ const entries: Entry[] = [
     when: "In development",
     description: "What happens when a creator agency builds its own operating system?",
     contribution:
-      "I mapped the agency's journey from first lead to invoice, and I'm building the central backend it runs on.",
-    layout: "wide",
+      "I mapped the agency's journey from first lead to invoice before writing any code, and I'm building the central backend it runs on.",
+    layout: "flagship",
     preview: <OsPreview />,
+  },
+  {
+    id: "klibbr",
+    title: "KLIBBR",
+    href: "/work/klibbr",
+    kind: "Creator technology · Product",
+    when: "In development",
+    description:
+      "A platform where short-form editors discover campaigns, create clips and earn from their work.",
+    contribution: "One of the new ventures at 8Flamez. I work on its product and technology as Tech Lead.",
+    layout: "wide",
+    preview: <KlibbrPreview />,
   },
   {
     id: "content-factory",
@@ -145,10 +145,10 @@ export function Showcase() {
       <div className="rz-wrap">
         <div className="rz-sechead">
           <h2 id="rz-work-title" className="rz-sechead__title">
-            Selected work
+            Built for creators, by someone who worked for them.
           </h2>
           <p className="rz-sechead__aside">
-            Products I lead, features I&rsquo;ve shipped, and experiments that got out of hand.{" "}
+            What I&rsquo;m building now, what I built before, and experiments that got out of hand.{" "}
             <Link href={work.path} className="rz-link rz-link--arrow">
               All work
             </Link>
@@ -182,7 +182,7 @@ export function Showcase() {
               </h3>
               <p className="rz-work__desc">
                 Before I built tools for creators, I worked on their videos: research, ideas, hooks
-                and story structure.
+                and story structure. Three Aburob videos I researched: 14.1M views.
               </p>
               <p className="rz-work__role">
                 Content researcher for Ahmad Aburob, content lead for KoussayBiz, and thumbnail and

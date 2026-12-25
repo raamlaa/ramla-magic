@@ -5,6 +5,8 @@ import { Intro } from "@/components/home/Intro";
 import { Showcase } from "@/components/home/Showcase";
 import { LabSection } from "@/components/home/LabSection";
 import { OutsideCode } from "@/components/home/OutsideCode";
+import { Proof } from "@/components/home/Proof";
+import { Journey } from "@/components/home/Journey";
 import { JsonLd, pageMetadata, PageSchema, personJsonLd } from "@/components/seo";
 import { getProjects } from "@/utils/utils";
 
@@ -22,7 +24,9 @@ export default function Home() {
 
       <Hero />
       <Collaborators />
+      <Proof labCount={labCount} />
       <Intro />
+      <Journey labCount={labCount} />
       <Showcase />
       <LabSection count={labCount} />
       <OutsideCode />

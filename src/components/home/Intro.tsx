@@ -7,7 +7,7 @@ export function Intro() {
   const facts = [
     { term: "Based in", detail: person.location },
     { term: "From", detail: "Tunisia" },
-    { term: "Works in", detail: person.languages.join(", ") },
+    { term: "Speaks", detail: person.languages.join(", ") },
     { term: "Studied", detail: "Computer Engineering, University of Tunis El Manar" },
   ];
 
@@ -23,15 +23,15 @@ export function Intro() {
             <em className="rz-mark">some of the biggest creators</em> in the MENA region.
           </p>
           <p>
-            Along the way, I started building{" "}
-            <em className="rz-mark">the tools I wished existed</em> for the creator economy.
+            Now I build <em className="rz-mark">the tools I wished existed</em> back then.
           </p>
         </Reveal>
 
         <Reveal className="rz-intro__more" delay={120}>
           <p>
-            Today, I lead tech at 8Flamez, build products for the creator economy, and spend an
-            unreasonable amount of time experimenting with AI to see what else it can do.
+            Today I&rsquo;m Tech Lead at 8Flamez, a creator agency in Dubai. I started there in
+            operations, running Kings League events, so I know what the software has to survive.
+            The rest of my time goes to AI experiments nobody asked for.
           </p>
           <Link href={about.path} className="rz-link rz-link--arrow">
             A little more about me

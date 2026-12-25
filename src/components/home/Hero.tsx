@@ -53,17 +53,17 @@ export function Hero() {
 
           <div className="rz-hero__text">
             <p className="rz-hero__role rz-enter" style={{ ["--i" as string]: 4 }}>
-              Tech Lead
+              Building tech for
               <br />
-              &amp; Creative Technologist.
+              the creator economy.
             </p>
             <p className="rz-hero__lede rz-enter" style={{ ["--i" as string]: 5 }}>
-              I build tools for creators, experiment with AI, and occasionally make things just
-              because I want to see if I can.
+              Tunisian computer engineer in Dubai. I worked behind the camera on videos with 14M+
+              views before I started building the software creators run on.
             </p>
             <p className="rz-hero__now rz-enter" style={{ ["--i" as string]: 6 }}>
               <span className="rz-pulse" aria-hidden="true" />
-              Currently leading tech at 8Flamez and building KLIBBR.
+              Tech Lead @ 8Flamez, building the system the agency runs on.
             </p>
             <div className="rz-hero__links rz-enter" style={{ ["--i" as string]: 7 }}>
               <Magnetic>

@@ -19,7 +19,7 @@ export function Collaborators() {
     <section className="rz-collab" aria-labelledby="rz-collab-title">
       <div className="rz-wrap rz-collab__inner">
         <h2 id="rz-collab-title" className="rz-collab__title">
-          Some people I&rsquo;ve built things with
+          Behind the scenes at
         </h2>
         <ul className="rz-collab__list">
           {collaborators.map((c, i) => (
