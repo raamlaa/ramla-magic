@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { about, person, social } from "@/resources";
 import { LocalTime } from "./LocalTime";
@@ -16,6 +17,7 @@ const links = [
 
 /** The closing section on every page: an invitation, the email, the elsewhere links. */
 export function SiteFooter() {
+  const pathname = usePathname();
   const [copied, setCopied] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<number | undefined>(undefined);
 
@@ -37,6 +39,9 @@ export function SiteFooter() {
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     document.getElementById("main")?.focus({ preventScroll: true });
   };
+
+  // The homepage draws its own footer.
+  if (pathname === "/") return null;
 
   return (
     <footer className="rz-footer">
