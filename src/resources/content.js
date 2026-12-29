@@ -7,7 +7,7 @@ const person = {
   get name() {
     return `${this.firstName} ${this.lastName}`;
   },
-  role: "Tech Lead & Creative Technologist",
+  role: "Tech Lead at 8Flamez",
   avatar: "/images/avatar.jpg",
   email: "ramlaazouni@outlook.com",
   // Human-readable location, shown in the header and on the About page
@@ -51,9 +51,9 @@ const social = [
 const home = {
   path: "/",
   label: "Home",
-  title: `${person.name} — Creative Technologist & Product Builder`,
+  title: `${person.name} — Building Tech for the Creator Economy`,
   description:
-    "Creative technologist and computer engineer based in Dubai, building AI experiments, software products and creative experiences for the creator economy. Tech Lead at 8Flamez and Venture Lead at KLIBBR.",
+    "Tech Lead at 8Flamez. A Tunisian computer engineer in Dubai who worked behind the camera with creators before building the software they run on.",
   // Floating hero badges. Keep this to six: on mobile only the 1st, 2nd,
   // 5th and 6th are shown. Use "\n" for a line break.
   badges: [
@@ -99,7 +99,7 @@ const about = {
   path: "/about",
   label: "About",
   title: `About – ${person.name}`,
-  description: `${person.name} is a creative technologist and computer engineer based in ${person.location}. Tech Lead at 8Flamez, Venture Lead at KLIBBR, and previously researcher, strategist and content lead for creators across the Arab world.`,
+  description: `${person.name} builds tech for the creator economy as Tech Lead at 8Flamez in ${person.location}. Before that: content researcher, strategist and content lead for creators across the Arab world.`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -122,18 +122,19 @@ const about = {
     description: (
       <>
         <p>
-          I started with computer engineering, got distracted by YouTube, and somehow ended up
-          building software for creators.
+          I studied computer engineering, got distracted by YouTube, and spent the next few years
+          behind the camera: researching stories for Ahmad Aburob, running content for KoussayBiz,
+          packaging videos for Dr. Doug.
         </p>
         <p>
-          I’ve worked on both sides of the screen. Researching videos, writing scripts, designing
-          experiences, building AI experiments and figuring out how to turn messy workflows into
-          actual products.
+          Working inside those teams, I kept noticing where the tools ran out. So I started
+          building them: first features for TAWA’s creator platform, now the technology at 8Flamez.
         </p>
         <p>
-          These days, I’m based in Dubai, leading tech at 8Flamez and building KLIBBR.
+          These days I’m Tech Lead at 8Flamez in Dubai. I’m from Tunisia, I speak three languages,
+          usually in the same sentence, and I’m a gamer.
         </p>
-        <p>I still spend a lot of my free time making things just to see if I can.</p>
+        <p>I still build things just to see if they’ll work. They end up in the Lab.</p>
       </>
     ),
   },
@@ -151,7 +152,7 @@ const about = {
         // Current roles first. The role line under the company is built from this list.
         // TODO(ramla): add the date you moved from Operations Manager into Tech Lead,
         // then split this into two entries if you want the dates shown.
-        role: "Tech Lead · Venture Lead, KLIBBR",
+        role: "Tech Lead",
         previousRole: "Operations Manager",
         achievements: [
           <>
@@ -159,8 +160,9 @@ const about = {
             tech side of new ventures.
           </>,
           <>
-            Lead product development for <Link href="/work/klibbr">KLIBBR</Link>, a platform for the
-            short-form video editors behind creator content.
+            Work on the product and technology behind the agency’s new ventures, including{" "}
+            <Link href="/work/klibbr">KLIBBR</Link>, a platform for the short-form video editors
+            behind creator content.
           </>,
           <>
             Mapped how work actually moves through the agency, from first lead to invoice, and

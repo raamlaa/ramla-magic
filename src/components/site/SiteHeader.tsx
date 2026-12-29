@@ -60,6 +60,9 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  // The homepage draws its own header.
+  if (pathname === "/") return null;
+
   return (
     <header className="rz-header" data-scrolled={scrolled || undefined} data-open={open || undefined}>
       <div className="rz-header__bar">
