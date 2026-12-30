@@ -50,8 +50,8 @@
   .rt * { transition: none !important }
 }
 
-/* ---------- Top: headline and the idea wall ---------- */
-.rt #top { position: relative; overflow: hidden; padding: 0 0 88px }
+/* ---------- Top: headline and intro ---------- */
+.rt #top { position: relative; overflow: hidden; padding: 0 0 120px }
 .rt .beam, .rt .grain { position: absolute; inset: 0; pointer-events: none }
 .rt .beam { background: conic-gradient(from calc(var(--a, 235deg) - 24deg) at 104% -110px, transparent 0, #bbd9f41f 7deg, #cfe3f647 16deg, #dcebf973 24deg, #cfe3f647 32deg, #bbd9f41f 41deg, transparent 48deg); -webkit-mask: linear-gradient(210deg, #000 10%, #0006 55%, transparent 92%); mask: linear-gradient(210deg, #000 10%, #0006 55%, transparent 92%) }
 .rt .grain { opacity: .13; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E") }
@@ -64,31 +64,16 @@
 .rt h1 span { display: block; width: fit-content }
 .rt h1 span:nth-child(2) { color: var(--b); margin-left: .95em }
 .rt h1 span:nth-child(3) { margin-left: auto }
-.rt .in { display: grid; grid-template-columns: 4fr 8fr; gap: 24px; align-items: flex-start; margin-bottom: 84px }
+.rt .in { display: grid; grid-template-columns: 4fr 8fr; gap: 24px; align-items: flex-start }
 .rt .in > p { color: var(--b); font-weight: 600; max-width: 13em }
 .rt .in div p { max-width: 31em; font-size: clamp(19px, 1.8vw, 23px); line-height: 1.42; margin-bottom: 24px }
 .rt .act { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center }
 .rt .act > a:not(.btn) { font-weight: 600; padding: 10px 0 }
-.rt .bar { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px }
-.rt .bar b { font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums }
-.rt .bar span { color: #a9a9b0 }
-.rt .wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px }
-.rt .idea { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 164px; padding: 18px; border: 0; border-radius: 16px; background: #1d1d21; color: #d2d2d7; text-align: left; cursor: pointer; transition: background .25s, color .25s, transform .25s }
-.rt .idea:hover { background: #2b2b30; color: #fff; transform: translateY(-3px) }
-.rt .idea b { font-size: 21px; line-height: 1.14; letter-spacing: -.025em; text-wrap: balance }
-.rt .idea i { font-style: normal; font-size: 17px; line-height: 1.3; visibility: hidden }
-.rt .idea[aria-pressed="true"] { background: var(--b); color: var(--k) }
-.rt .idea[aria-pressed="true"] i { visibility: visible }
-.rt .say { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; justify-content: space-between; margin-top: 20px; min-height: 56px }
 @media (max-width: 800px) {
   .rt h1 { padding: 48px 0 36px }
   .rt h1 span { margin-left: 0 !important }
-  .rt .in { grid-template-columns: 1fr; margin-bottom: 60px }
+  .rt .in { grid-template-columns: 1fr }
   .rt .in > p { order: 2; max-width: none }
-  .rt .wall { grid-template-columns: 1fr 1fr; gap: 8px }
-  .rt .idea { padding: 14px; min-height: 150px; border-radius: 14px }
-  .rt .idea b { font-size: 18px }
-  .rt .idea i { font-size: 16px }
   .rt header { gap: 0 20px }
 }
 

@@ -5,23 +5,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { LogoMark } from "@/components/site/LogoMark";
 
-// The twelve ideas: a made-up title, then the question Ramla would ask.
-const IDEAS: [string, string][] = [
-  ["I ate at the worst-rated restaurant in my city", "Good title. What if the food is fine?"],
-  ["A day in my life", "Whose life is it, and why today?"],
-  ["Can a whole street keep a secret?", "I already want the answer. Who tells first?"],
-  ["My new camera setup", "You want this one. Do your viewers?"],
-  ["I learned to swim in seven days", "Clear ending. Can we film day one badly enough?"],
-  ["Reacting to my old videos", "Cheap to make. Can it wait for a bad month?"],
-  ["The cheapest flight I could find, to anywhere", "Where you land is the twist. How long can you hide it?"],
-  ["10 productivity tips", "Which one would you fight for?"],
-  ["I hired a stranger to plan my week", "The stranger is the story. Who are they?"],
-  ["Q&A, part 6", "What happened to part 5?"],
-  ["I gave my dad the channel for a month", "Is he in the thumbnail? He should be."],
-  ["We need to talk", "Do we?"],
-];
-const LEFT = ["Four to go.", "Three more to go.", "Two more to go.", "One more. Choose carefully, a crew is coming."];
-
 // Public YouTube view counts, checked on 25 December 2026.
 const VIDEOS = [
   { href: "https://www.youtube.com/watch?v=tVRJwEARPXg", img: "/images/videos/aburob-lie.jpg", alt: "Man wired up to a lie detector", n: "5.1M", t: "Can you really catch a lie?" },
@@ -40,8 +23,6 @@ const OPTIONS: [string, string][] = [
 type Props = { fontClass: string; email: string; calendar?: string; linkedin?: string; github?: string };
 
 export function RatesPage({ fontClass, email, calendar, linkedin, github }: Props) {
-  const [picked, setPicked] = useState<number[]>([2]);
-  const [full, setFull] = useState(false);
   const [service, setService] = useState("");
   const [status, setStatus] = useState(`It opens your email app, filled in. Or write to ${email}.`);
   const top = useRef<HTMLDivElement>(null);
@@ -49,21 +30,6 @@ export function RatesPage({ fontClass, email, calendar, linkedin, github }: Prop
   const form = useRef<HTMLFormElement>(null);
   const channel = useRef<HTMLInputElement>(null);
 
-  const toggle = (i: number) => {
-    if (picked.includes(i)) {
-      setPicked(picked.filter((x) => x !== i));
-      setFull(false);
-    } else if (picked.length < 4) {
-      setPicked([...picked, i]);
-      setFull(false);
-    } else setFull(true);
-  };
-  const k = picked.length;
-  const say = full
-    ? "Four is the month. Drop one first."
-    : k < 4
-      ? LEFT[k]
-      : "That's your month. Now each one has to answer its question before you book a crew.";
 
   // The light points at whatever you point at.
   useEffect(() => {
@@ -183,38 +149,6 @@ export function RatesPage({ fontClass, email, calendar, linkedin, github }: Prop
                 <a href="#talk">Tell me what you&apos;re filming</a>
               </div>
             </div>
-          </div>
-          <div className="bar">
-            <p>
-              Twelve ideas on the table. Pick your four.
-              <br />
-              <span>The ideas are made up. The questions are the ones I&apos;d ask.</span>
-            </p>
-            <b>{k} of 4</b>
-          </div>
-          <div className="wall">
-            {IDEAS.map(([t, q], i) => {
-              const on = picked.includes(i);
-              return (
-                <button key={t} type="button" className="idea" aria-pressed={on} onClick={() => toggle(i)}>
-                  <b>{t}</b>
-                  <i aria-hidden={!on}>{q}</i>
-                </button>
-              );
-            })}
-          </div>
-          <div className="say">
-            <p aria-live="polite">{say}</p>
-            <button
-              className="q"
-              type="button"
-              onClick={() => {
-                setPicked([]);
-                setFull(false);
-              }}
-            >
-              Start again
-            </button>
           </div>
         </div>
       </div>
