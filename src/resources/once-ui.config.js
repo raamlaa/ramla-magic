@@ -12,7 +12,6 @@ const routes = {
   "/lab": true,
   "/blog": true,
   "/gallery": true,
-  "/rate-card": true,
 };
 
 const display = {
