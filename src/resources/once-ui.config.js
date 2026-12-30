@@ -12,13 +12,17 @@ const routes = {
   "/lab": true,
   "/blog": true,
   "/gallery": true,
-  "/rate-card": true,
 };
 
 const display = {
   location: true,
   time: true,
   themeSwitcher: true
+};
+
+// Direct-link pages: reachable by URL, kept out of the navigation and sitemap.
+const unlistedRoutes = {
+  "/rates": true,
 };
 
 // Enable password protection on selected routes
@@ -193,4 +197,4 @@ const sameAs = {
   linkedin: "https://www.linkedin.com/in/raamlaa/",
 };
 
-export { display, mailchimp, routes, protectedRoutes, baseURL, fonts, style, schema, sameAs, effects, dataStyle };
+export { display, mailchimp, routes, unlistedRoutes, protectedRoutes, baseURL, fonts, style, schema, sameAs, effects, dataStyle };

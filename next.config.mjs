@@ -40,6 +40,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // The old rate card moved to /rates.
+      { source: "/rate-card", destination: "/rates", permanent: true },
       // {
       //   source: '/',   // incoming path
       //   destination: '/about', // where to go

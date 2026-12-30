@@ -61,14 +61,14 @@ export function SiteHeader() {
   }, [open]);
 
   // The homepage draws its own header.
-  if (pathname === "/") return null;
+  // The homepage and /rates draw their own header.
+  if (pathname === "/" || pathname === "/rates") return null;
 
   return (
     <header className="rz-header" data-scrolled={scrolled || undefined} data-open={open || undefined}>
       <div className="rz-header__bar">
         <Link href="/" className="rz-header__name" aria-label={`${person.name}, home`}>
           <LogoMark className="rz-header__mark" />
-          <span className="rz-header__fullname">{person.name}</span>
         </Link>
 
         <nav className="rz-header__nav" aria-label="Main">
