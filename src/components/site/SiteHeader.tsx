@@ -61,7 +61,8 @@ export function SiteHeader() {
   }, [open]);
 
   // The homepage draws its own header.
-  if (pathname === "/") return null;
+  // The homepage and /rates draw their own header.
+  if (pathname === "/" || pathname === "/rates") return null;
 
   return (
     <header className="rz-header" data-scrolled={scrolled || undefined} data-open={open || undefined}>

@@ -41,7 +41,7 @@ export function SiteFooter() {
   };
 
   // The homepage draws its own footer.
-  if (pathname === "/") return null;
+  if (pathname === "/" || pathname === "/rates") return null;
 
   return (
     <footer className="rz-footer">
