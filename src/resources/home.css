@@ -16,6 +16,7 @@
 }
 
 
+.r header .logo{display:block;width:auto;height:32px;overflow:visible}
 .r a{color:inherit}
 .r a:hover{color:inherit;text-decoration-thickness:3px}
 .r{background:#050506;color:#fff;font:400 19px/1.5 var(--rh-sans),Helvetica,Arial,sans-serif;overflow-x:clip}

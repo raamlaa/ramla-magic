@@ -69,7 +69,6 @@ export function SiteHeader() {
       <div className="rz-header__bar">
         <Link href="/" className="rz-header__name" aria-label={`${person.name}, home`}>
           <LogoMark className="rz-header__mark" />
-          <span className="rz-header__fullname">{person.name}</span>
         </Link>
 
         <nav className="rz-header__nav" aria-label="Main">

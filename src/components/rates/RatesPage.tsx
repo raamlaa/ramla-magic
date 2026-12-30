@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { LogoMark } from "@/components/site/LogoMark";
 
 // The twelve ideas: a made-up title, then the question Ramla would ask.
 const IDEAS: [string, string][] = [
@@ -157,7 +158,9 @@ export function RatesPage({ fontClass, email, calendar, linkedin, github }: Prop
         <div className="grain" />
         <div className="w">
           <header>
-            <Link href="/">Ramla Azouni</Link>
+            <Link href="/" aria-label="Ramla Azouni, home">
+              <LogoMark className="logo" />
+            </Link>
             <a href="#packages">Packages</a>
             <a href="#once">One-off work</a>
             <a href="#talk">Contact</a>
