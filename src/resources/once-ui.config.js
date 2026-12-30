@@ -20,6 +20,11 @@ const display = {
   themeSwitcher: true
 };
 
+// Direct-link pages: reachable by URL, kept out of the navigation and sitemap.
+const unlistedRoutes = {
+  "/rates": true,
+};
+
 // Enable password protection on selected routes
 // Set password in the .env file, refer to .env.example
 // Example: { "/work/some-private-project": true }
@@ -192,4 +197,4 @@ const sameAs = {
   linkedin: "https://www.linkedin.com/in/raamlaa/",
 };
 
-export { display, mailchimp, routes, protectedRoutes, baseURL, fonts, style, schema, sameAs, effects, dataStyle };
+export { display, mailchimp, routes, unlistedRoutes, protectedRoutes, baseURL, fonts, style, schema, sameAs, effects, dataStyle };
