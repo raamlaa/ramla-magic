@@ -1,49 +1,32 @@
 ---
-title: "8Flamez OS"
-subtitle: "What would happen if a creator agency built its own operating system?"
-summary: "An internal platform for a creator agency, built by mapping the whole journey from first lead to invoice and turning it into one connected system."
+title: "Building the tech and AI layer at 8Flamez"
+summary: "I mapped what happens between a brand’s first message and the final invoice. I defined how those steps fit together and what information each team needs."
 publishedAt: "2026-12-12"
 status: "in-development"
 projectType: "Internal platform"
 categories: ["Products & Platforms"]
 company: "8Flamez"
-role: "Tech Lead"
-order: 2
+role: "Tech Lead · Service architecture and business logic at 8Flamez"
+year: "2026"
+section: "2026"
+order: 1
 featured: true
-related: ["klibbr", "content-factory"]
+card:
+  title: "8Flamez OS"
+related: ["kings-league-mena", "klibbr"]
+seoDescription: "How Ramla Azouni, Tech Lead at 8Flamez, mapped the agency’s journey from first inquiry to offboarding and is designing its shared backend and AI-assisted steps."
 ---
 
-{/* TODO(ramla): if you want visuals, recreate a screen with synthetic data and add it to `images:`, labelled as a representative prototype. Never use real client, creator or financial data. */}
+{/* The cover is the OS phase diagram (components/home/previews/OsPreview.tsx): journey mapped, backend in progress, connectors and AI steps planned. The AI section below is an illustrative design example in future tense: no live features, internal records or impact metrics. */}
 
-## What it is
+A brand emails asking about a campaign. Someone follows up on WhatsApp. By the time we’re ready to invoice, how many people have had to explain the same deal?
 
-A creator agency runs on a lot of moving parts: incoming leads, creators, deals, campaigns, contracts and invoices. When those live in separate places, information and workflows end up fragmented.
+I started in operations at 8Flamez. When I took over technology, I mapped the whole journey from the first inquiry to offboarding. I defined how deals, clients, creators and invoices relate to each other. The shared backend is in development.
 
-8Flamez OS is the internal software I'm building to bring that into one connected system.
+## Where I want AI to help
 
-## How I approached it
+Imagine a brand sends a brief with a launch date, three deliverables and no mention of usage rights. I want the system to pull out the details, flag the missing terms and draft a follow-up for the team to review.
 
-Before writing any code, I mapped the full agency journey, from the first incoming lead to creator management, campaign execution, invoicing and offboarding a client. Every step, who touches it, and where the information goes next.
+The important bit is the empty field. If the brand hasn’t said how long it wants to use the video, the system should ask.
 
-That map became the plan.
-
-| Phase | What it covers | Status |
-| --- | --- | --- |
-| 1 | Mapping workflows and designing interface mockups | First |
-| 2 | A central backend for deals, clients, creators and invoices | Current |
-| 3 | Connecting the tools the team already uses | Planned |
-
-## What's planned
-
-Phase 3 is about connecting the system to what's around it, so updates happen in one place:
-
-- email automation
-- WhatsApp communication
-- Zoho invoicing
-- website forms
-- electronic signatures
-- AI-assisted steps where they genuinely save time
-
-None of the integrations above are built yet.
-
-{/* TODO(ramla): confirm the phase statuses above are current, and add the backend stack once you're happy to share it. */}
+That’s the workflow I’m designing. The next step is connecting it to the places where those conversations happen.

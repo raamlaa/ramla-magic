@@ -9,6 +9,7 @@ export {
   work,
   lab,
   gallery,
+  credits,
 } from "./content";
 
 export {

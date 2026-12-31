@@ -26,6 +26,9 @@ import {
 import { ImageComparison } from "./ImageComparison";
 import { ProjectVideo } from "./ProjectVideo";
 import { VoiceVisualizer } from "./lab/VoiceVisualizerLazy";
+import { PublishedLink } from "./PublishedLink";
+import { BriefArchive, RequestSteps } from "@/components/work/ContentFactory";
+import { ApprovalDemo } from "./work/ApprovalDemo";
 
 type CustomLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
@@ -195,6 +198,13 @@ const components = {
   Video: ProjectVideo,
   // Lab: interactive voice experiment (loaded only on the page that uses it)
   VoiceVisualizer,
+  // <PublishedLink href="/blog/slug">Text</PublishedLink>: hidden while the target is a draft
+  PublishedLink,
+  // KLIBBR: the approval rule as a small local-state demo
+  ApprovalDemo,
+  // Content Factory: the private request steps and the three archived briefs
+  RequestSteps,
+  BriefArchive,
 };
 
 type CustomMDXProps = MDXRemoteProps & {

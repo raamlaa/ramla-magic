@@ -42,6 +42,8 @@ const nextConfig = {
     return [
       // The old rate card moved to /rates.
       { source: "/rate-card", destination: "/rates", permanent: true },
+      // This project page was taken down.
+      { source: "/work/ramla-cc", destination: "/work", permanent: false },
       // {
       //   source: '/',   // incoming path
       //   destination: '/about', // where to go

@@ -57,6 +57,13 @@ export type Metadata = {
   archive: boolean;
   seoTitle?: string;
   seoDescription?: string;
+
+  // /work grouping and card overrides
+  section?: string;
+  card?: { title?: string; summary?: string; label?: string };
+
+  // Blog: the year a story is about, shown as "2025 retrospective" on drafts.
+  storyYear?: string;
 };
 
 export type Post = {
@@ -124,6 +131,12 @@ function readMDXFile(filePath: string) {
     archive: data.archive === true,
     seoTitle: asString(data.seoTitle),
     seoDescription: asString(data.seoDescription),
+    section: asString(data.section),
+    card:
+      data.card && typeof data.card === "object"
+        ? { title: asString(data.card.title), summary: asString(data.card.summary), label: asString(data.card.label) }
+        : undefined,
+    storyYear: asString(data.storyYear),
   };
 
   return { metadata, content };
@@ -183,6 +196,33 @@ export function getProject(collection: Collection, slug: string) {
   return getProjects(collection).find((post) => post.slug === slug);
 }
 
+/** The year a blog post is grouped under: its story year, else the year it was published. */
+export const storyYearOf = (post: Post) =>
+  post.metadata.storyYear || (post.metadata.publishedAt || "").slice(0, 4);
+
+/** Reading time from the MDX body: words at 220 a minute, MDX comments and tags left out. */
+export function readingMinutes(content: string) {
+  const text = content
+    .replace(/\{\/\*[\s\S]*?\*\/\}/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/[#*_>`\[\]()|-]/g, " ");
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
+}
+
+/**
+ * Whether an internal link points at a page that exists in this build. Drafts only
+ * exist in development, so links to them disappear from production on their own.
+ */
+export function isLiveRoute(href: string) {
+  const [path] = href.split("#");
+  const m = path.match(/^\/(blog|work|lab)\/([^/]+)$/);
+  if (!m) return true;
+  const [, section, slug] = m;
+  if (section === "blog") return getPosts(["src", "app", "blog", "posts"]).some((p) => p.slug === slug);
+  return getProjects(section as Collection).some((p) => p.slug === slug);
+}
+
 /** A project has its own page when its MDX file has a body. */
 export const hasDetailPage = (post: Post) => post.content.trim().length > 0;
 
@@ -206,6 +246,10 @@ export function toCardData(post: Post, collection: Collection): ProjectCardData 
     year: post.metadata.year,
     stack: post.metadata.stack,
     draft: !post.metadata.published,
+    section: post.metadata.section,
+    cardTitle: post.metadata.card?.title,
+    cardSummary: post.metadata.card?.summary,
+    cardLabel: post.metadata.card?.label,
   };
 }
 

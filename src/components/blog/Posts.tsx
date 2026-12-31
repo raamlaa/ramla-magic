@@ -1,51 +1,40 @@
-import { getPosts } from '@/utils/utils';
-import { Grid } from '@once-ui-system/core';
-import Post from './Post';
+import { getPosts, storyYearOf, type Post as PostType } from "@/utils/utils";
+import { Column, Grid, Heading } from "@once-ui-system/core";
+import Post from "./Post";
 
-interface PostsProps {
-    range?: [number] | [number, number];
-    columns?: '1' | '2' | '3';
-    thumbnail?: boolean;
-    direction?: 'row' | 'column';
+/** Newest publication first; drafts (no real date yet) lead their year. */
+function byDate(a: PostType, b: PostType) {
+  if (a.metadata.published !== b.metadata.published) return a.metadata.published ? 1 : -1;
+  return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
 }
 
-export function Posts({
-    range,
-    columns = '1',
-    thumbnail = false,
-    direction
-}: PostsProps) {
-    let allBlogs = getPosts(['src', 'app', 'blog', 'posts']);
+/**
+ * Every post exactly once, grouped by the year the story is about (newest year
+ * first). New retrospectives carry `storyYear`; older posts fall back to the year
+ * they were published.
+ */
+export function Posts() {
+  const posts = getPosts(["src", "app", "blog", "posts"]);
+  const years = Array.from(new Set(posts.map(storyYearOf))).sort((a, b) => b.localeCompare(a));
 
-    const sortedBlogs = allBlogs.sort((a, b) => {
-        return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
-    });
-
-    const displayedBlogs = range
-        ? sortedBlogs.slice(
-              range[0] - 1,
-              range.length === 2 ? range[1] : sortedBlogs.length 
-          )
-        : sortedBlogs;
-
-    return (
-        <>
-            {displayedBlogs.length > 0 && (
-                <Grid
-                    columns={columns}
-                    m={{ columns: columns === "1" ? "1" : "2" }}
-                    s={{ columns: "1" }}
-                    fillWidth marginBottom="40" gap="12">
-                    {displayedBlogs.map((post) => (
-                        <Post
-                            key={post.slug}
-                            post={post}
-                            thumbnail={thumbnail}
-                            direction={direction}
-                        />
-                    ))}
-                </Grid>
-            )}
-        </>
-    );
+  return (
+    <Column fillWidth gap="48">
+      {years.map((year) => {
+        const items = posts.filter((p) => storyYearOf(p) === year).sort(byDate);
+        return (
+          <Column key={year} as="section" fillWidth gap="16" aria-labelledby={`posts-${year}`}>
+            <Heading as="h2" id={`posts-${year}`} variant="heading-strong-xl">
+              {year}
+            </Heading>
+            <Grid columns="2" s={{ columns: "1" }} fillWidth gap="12">
+              {/* Card data only: Post is a client component, so a full body would ship to the browser. */}
+              {items.map((post) => (
+                <Post key={post.slug} post={{ slug: post.slug, metadata: post.metadata }} thumbnail={Boolean(post.metadata.image)} headingAs="h3" />
+              ))}
+            </Grid>
+          </Column>
+        );
+      })}
+    </Column>
+  );
 }

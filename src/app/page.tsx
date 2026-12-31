@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import { IBM_Plex_Sans_Arabic } from "next/font/google";
 
 import "@/resources/home.css";
+import "@/resources/home-lab.css";
 
 import { HomePage } from "@/components/home/HomePage";
 import { JsonLd, pageMetadata, PageSchema, personJsonLd } from "@/components/seo";

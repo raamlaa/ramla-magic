@@ -9,9 +9,18 @@ interface PostProps {
     post: any;
     thumbnail: boolean;
     direction?: "row" | "column";
+    headingAs?: "h2" | "h3";
 }
 
-export default function Post({ post, thumbnail, direction }: PostProps) {
+/** Drafts show their story year until they have a real publication date. */
+function dateLabel(post: any) {
+    if (!post.metadata.published && post.metadata.storyYear) {
+        return `${post.metadata.storyYear} retrospective`;
+    }
+    return formatDate(post.metadata.publishedAt, false);
+}
+
+export default function Post({ post, thumbnail, direction, headingAs = "h2" }: PostProps) {
     // For posts with thumbnails, use the new card design
     if (thumbnail) {
         return (
@@ -45,7 +54,6 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
                                 fill
                                 style={{ objectFit: 'cover' }}
                                 sizes="(max-width: 768px) 100vw, 640px"
-                                priority
                             />
                         </div>
                     )}
@@ -57,7 +65,7 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
                         style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                         <Column gap="s">
                             <Heading
-                                as="h2"
+                                as={headingAs}
                                 variant="heading-strong-l"
                                 wrap="balance"
                                 style={{ 
@@ -93,7 +101,7 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
                             <Text
                                 variant="label-default-s"
                                 onBackground="neutral-weak">
-                                {formatDate(post.metadata.publishedAt, false)}
+                                {dateLabel(post)}
                             </Text>
                         </Flex>
                     </Column>
@@ -107,7 +115,7 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
         <SmartLink
             fillWidth
             unstyled
-            style={{ borderRadius: 'var(--radius-l)' }}
+            style={{ borderRadius: 'var(--radius-l)', alignItems: 'stretch' }}
             key={post.slug}
             href={`/blog/${post.slug}`}>
             <Column
@@ -119,10 +127,11 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
                 gap="m"
                 background="surface"
                 border="neutral-alpha-weak"
+                vertical="between"
                 padding="l">
                 <Column gap="s">
                     <Heading
-                        as="h2"
+                        as={headingAs}
                         variant="heading-strong-m"
                         wrap="balance">
                         {post.metadata.title}
@@ -146,7 +155,7 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
                     <Text
                         variant="label-default-s"
                         onBackground="neutral-weak">
-                        {formatDate(post.metadata.publishedAt, false)}
+                        {dateLabel(post)}
                     </Text>
                 </Flex>
             </Column>
