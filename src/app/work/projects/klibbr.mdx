@@ -1,40 +1,66 @@
 ---
 title: "KLIBBR"
-subtitle: "Building a platform for the people behind short-form content."
-summary: "A creator-economy platform for clippers, the short-form video editors behind creator content: discover campaigns, make clips, get paid for taking part."
+subtitle: "The clipping service behind brand campaigns at 8Flamez"
+summary: "I’m turning what our creators know about clipping into tools for brand campaigns."
 publishedAt: "2026-12-12"
-status: "in-development"
-projectType: "Product"
-categories: ["Products & Platforms"]
+categories: ["Creative Technology"]
 company: "8Flamez"
-role: "Tech Lead, 8Flamez"
-order: 1
+role: "Tech Lead, service architecture and business logic"
+year: "2026"
+section: "2026"
+order: 3
 featured: true
-related: ["8flamez-os", "content-factory"]
-seoDescription: "KLIBBR is a creator-economy platform in development for short-form video editors (clippers). Ramla Azouni works on its product and technology as Tech Lead at 8Flamez in Dubai."
+card:
+  summary: "I’m turning what our creators know about clipping into tools for brand campaigns."
+  label: "Creative Technology"
+related: ["8flamez-os", "kings-league-mena"]
+seoDescription: "KLIBBR is the clipping service behind brand campaigns at 8Flamez. Ramla Azouni owns its service architecture and business logic as Tech Lead."
 ---
 
-{/* TODO(ramla): add approved public visuals (logo, landing page, product screenshots) as `images:`. Until then a typographic cover is used. */}
-{/* TODO(ramla): confirm the year KLIBBR started and its current public status (in development / beta / launched). */}
+{/* The creator examples are editorial, and the approval rule and example brief are hypothetical. */}
 
-## What it is
+## What would you keep from a two-hour stream?
 
-Short-form video runs on people most viewers never think about: **clippers**, the editors who cut long videos into the Shorts, Reels and TikToks that actually travel.
+A brand sponsors a livestream. The product gets its planned introduction. Forty minutes later, the creator uses it to settle an argument with a friend.
 
-KLIBBR is a platform built around them. Editors discover campaigns, create short-form content for them, and earn money through taking part. It's an attempt to give creators, brands and independent editors one place to work together, instead of a mess of DMs, spreadsheets and screenshots.
+I’d want to see the second clip.
 
-## Why it needed to exist
+That’s the thinking behind KLIBBR. We help brands turn long-form campaign content into short videos that make sense even if you missed the original stream.
 
-Before building software for creators, I worked on the creator side: researching videos, writing hooks and running content for channels. KLIBBR comes from that world, and asks what it would look like to build properly for the editors in it.
+## The expertise was already in the building
 
-{/* TODO(ramla): add the specific moment or problem that made you want to build this — one or two sentences, in your own words. */}
+At 8Flamez, creators on our roster already run their own clipping pages. They make the same judgment call over and over. If somebody missed the first hour of the stream, will they still get the joke?
 
-## Where I come in
+Sometimes the most important part of a clip is the two seconds before the punchline. Cut those and you’ve got a room full of people laughing at absolutely nothing.
 
-KLIBBR is one of the new ventures at 8Flamez, and I work on it as the company's Tech Lead: the technology, and the product questions about what the platform should and shouldn't do for each side of the marketplace.
+## How clipping works in practice
 
-{/* TODO(ramla): list the parts you personally designed or built (e.g. onboarding, campaign flow, editor workflow), and only what's safe to share publicly. */}
+**Arab · A network of pages**
 
-## Status
+[8Flamez’s account of Arab’s work with AboFlah](https://8flamez.co/arab) reports 320+ clips distributed across fan pages. That raises a question for a campaign team. How do you keep track of where each version went?
 
-KLIBBR is in development. I'll write up how it works, and what we learned building it, once there's something public to show.
+That example comes from a creator on our roster. It informs how I think about KLIBBR.
+
+## What I own
+
+I design the service architecture and own the business logic. I decide what information travels with a clip, who can make each decision and what happens when something changes. I translate those decisions into requirements for the engineers implementing each part. I stay responsible for how the pieces work together.
+
+## One rule I’d put in the brief
+
+Imagine a brand approves a clip. Five minutes later, an editor swaps the opening shot. Is the clip still approved?
+
+The rule I’d use is simple. Approval belongs to the exact cut the brand saw. A new cut goes back for review. The original keeps its approval history.
+
+That one decision changes what the editor sees, what the brand signs off on and which file the team can publish.
+
+<ApprovalDemo />
+
+## An example brief
+
+Imagine a gaming brand sponsoring a creator challenge. I’d ask for two cuts of the same moment. One opens on the creator celebrating. The other opens on the friend who’s already spotted the mistake.
+
+The first sells the win. The second makes you watch the replay.
+
+That’s the part I love about clipping. Move the opening by five seconds and suddenly you’re telling a different story.
+
+[Talk to me about a campaign](/#hi)

@@ -119,3 +119,11 @@ Save the PDF as `public/resume/Ramla-Azouni-Creative-Technologist.pdf`. The "Dow
 ## Homepage stats
 
 `home.stats` in `content.js`. Only list numbers you can back up. `value: "lab"` counts published Lab experiments automatically.
+
+## Year sections, card copy and draft posts
+
+- Work entries pick a year group with `section: "2026"`, `"2025"` or `"earlier"`. The groups and their intro lines are in `content.js` → `work.sections`. A published entry without one appears under "More work".
+- `card:` with `title`, `summary` and `label` changes only the card on /work. The case study keeps its own title.
+- Blog posts are grouped by `storyYear`, or by the year in `publishedAt` when it is missing. Drafts show "2026 retrospective" instead of a date. When you publish one, set `publishedAt` to the real date and remove `published: false`.
+- To link to a post that may still be a draft, use `<PublishedLink href="/blog/slug">Text</PublishedLink>`. It is hidden in production until the post is published.
+- The five featured credits on the homepage and /work are in `content.js` → `credits`.

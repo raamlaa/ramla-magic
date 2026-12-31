@@ -3,7 +3,7 @@ import { CustomMDX, ScrollToHash } from "@/components";
 import { Meta, Schema, AvatarGroup, Button, Column, Heading, HeadingNav, Icon, Row, Text } from "@once-ui-system/core";
 import { baseURL, about, blog, person } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
-import { getPosts } from "@/utils/utils";
+import { getPosts, readingMinutes } from "@/utils/utils";
 import { Metadata } from 'next';
 import { pageMetadata } from "@/components/seo";
 
@@ -33,7 +33,9 @@ export async function generateMetadata({
     image: post.metadata.image || undefined,
     path: `${blog.path}/${post.slug}`,
     type: "article",
-    publishedTime: post.metadata.publishedAt,
+    publishedTime: post.metadata.published ? post.metadata.publishedAt : undefined,
+    // Drafts only exist in development, but never let one be indexed.
+    noindex: !post.metadata.published,
   });
 }
 
@@ -81,7 +83,10 @@ export default async function Blog({
           <Row gap="12" vertical="center">
             {avatars.length > 0 && <AvatarGroup size="s" avatars={avatars} />}
             <Text variant="body-default-s" onBackground="neutral-weak">
-              {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
+              {!post.metadata.published && post.metadata.storyYear
+                ? `Draft · ${post.metadata.storyYear} retrospective`
+                : post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
+              {` · ${readingMinutes(post.content)} min read`}
             </Text>
           </Row>
           <Column as="article" fillWidth>

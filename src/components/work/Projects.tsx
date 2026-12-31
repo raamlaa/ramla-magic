@@ -1,6 +1,6 @@
 import { Column } from "@once-ui-system/core";
 import { getProjects, toCardData, type Collection } from "@/utils/utils";
-import { ProjectGrid } from "./ProjectGrid";
+import { ProjectGrid, type ProjectSection } from "./ProjectGrid";
 
 interface ProjectsProps {
   collection?: Collection;
@@ -10,6 +10,8 @@ interface ProjectsProps {
   filterLabel?: string;
   /** Leave out archived (`archive: true`) entries, e.g. the Lab's engineering archive. */
   excludeArchive?: boolean;
+  /** Group the list into these year sections (work index). */
+  sections?: ProjectSection[];
 }
 
 export function Projects({
@@ -18,6 +20,7 @@ export function Projects({
   categories = [],
   filterLabel,
   excludeArchive = false,
+  sections,
 }: ProjectsProps) {
   const all = getProjects(collection).filter((p) => !(excludeArchive && p.metadata.archive));
 
@@ -31,6 +34,7 @@ export function Projects({
         projects={displayed.map((post) => toCardData(post, collection))}
         categories={categories}
         filterLabel={filterLabel}
+        sections={sections}
       />
     </Column>
   );

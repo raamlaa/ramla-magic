@@ -1,4 +1,4 @@
-import { Column, Heading, Meta, Schema } from "@once-ui-system/core";
+import { Column, Heading, Schema, Text } from "@once-ui-system/core";
 import { Mailchimp } from "@/components";
 import { Posts } from "@/components/blog/Posts";
 import { pageMetadata } from "@/components/seo";
@@ -24,15 +24,13 @@ export default function Blog() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Heading marginBottom="l" variant="display-strong-s">
+      <Heading marginBottom="m" variant="display-strong-s">
         {blog.title}
       </Heading>
-      <Column
-				fillWidth flex={1}>
-				<Posts range={[1,1]} thumbnail direction="column"/>
-				<Posts range={[2,3]} thumbnail columns="2"/>
-				<Posts range={[4]} columns="2"/>
-			</Column>
+      <Text as="p" variant="body-default-l" onBackground="neutral-weak" wrap="balance" marginBottom="xl">
+        {blog.intro}
+      </Text>
+      <Posts />
       {newsletter.display && <Mailchimp newsletter={newsletter} />}
     </Column>
   );

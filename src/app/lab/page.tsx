@@ -3,6 +3,7 @@ import { lab } from "@/resources";
 import { getProjects, toCardData } from "@/utils/utils";
 import { ProjectGrid } from "@/components/work/ProjectGrid";
 import { Archive } from "@/components/lab/Archive";
+import { SmallTools } from "@/components/lab/SmallTools";
 import { pageMetadata, PageSchema } from "@/components/seo";
 
 export async function generateMetadata() {
@@ -37,6 +38,10 @@ export default function Lab() {
           categories={lab.categories}
           filterLabel="Filter experiments by type"
         />
+      </Column>
+
+      <Column paddingX="l" fillWidth>
+        <SmallTools />
       </Column>
 
       <Column paddingX="l" fillWidth marginBottom="40">

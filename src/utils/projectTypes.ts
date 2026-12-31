@@ -47,11 +47,18 @@ export type ProjectCardData = {
   year?: string;
   stack: string[];
   draft: boolean;
+  /** Year group on /work ("2026", "2025", "earlier"). */
+  section?: string;
+  /** Card-only overrides, so a case study can keep a longer page title. */
+  cardTitle?: string;
+  cardSummary?: string;
+  cardLabel?: string;
 };
 
 
 /** "In development · 2025" style line shown above a card title. */
-export function cardMeta(project: Pick<ProjectCardData, "status" | "year">) {
+export function cardMeta(project: Pick<ProjectCardData, "status" | "year"> & { cardLabel?: string }) {
+  if (project.cardLabel) return project.cardLabel;
   return [project.status ? statusLabels[project.status] : undefined, project.year]
     .filter(Boolean)
     .join(" · ");

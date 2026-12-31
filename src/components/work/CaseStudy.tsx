@@ -84,7 +84,7 @@ export function CaseStudy({ post, collection }: { post: Post; collection: Collec
     <Column as="section" maxWidth="m" horizontal="center" gap="l" fillWidth>
       <PageSchema
         as="blogPosting"
-        title={m.seoTitle || m.title}
+        title={m.title}
         description={description}
         path={path}
         image={cover && cover.startsWith("/") ? cover : undefined}

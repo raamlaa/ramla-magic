@@ -51,9 +51,9 @@ const social = [
 const home = {
   path: "/",
   label: "Home",
-  title: `${person.name} — Building Tech for the Creator Economy`,
+  title: `${person.name} | Tech Lead at 8Flamez`,
   description:
-    "Tech Lead at 8Flamez. A Tunisian computer engineer in Dubai who worked behind the camera with creators before building the software they run on.",
+    "Ramla Azouni leads technology and AI at 8Flamez, the Dubai agency behind AboFlah. Explore her work in agency software, creator operations and YouTube.",
   // Floating hero badges. Keep this to six: on mobile only the 1st, 2nd,
   // 5th and 6th are shown. Use "\n" for a line break.
   badges: [
@@ -99,7 +99,7 @@ const about = {
   path: "/about",
   label: "About",
   title: `About – ${person.name}`,
-  description: `${person.name} builds tech for the creator economy as Tech Lead at 8Flamez in ${person.location}. Before that: content researcher, strategist and content lead for creators across the Arab world.`,
+  description: `${person.name} leads technology and AI as Tech Lead at 8Flamez in ${person.location}. Before that: Abo FC operations for Kings League MENA, and research, strategy and content work for YouTube creators.`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -122,17 +122,20 @@ const about = {
     description: (
       <>
         <p>
-          I studied computer engineering, got distracted by YouTube, and spent the next few years
-          behind the camera: researching stories for Ahmad Aburob, running content for KoussayBiz,
-          packaging videos for Dr. Doug.
+          I’m a Tunisian computer engineer and Tech Lead at 8Flamez in Dubai. I’ve worked on
+          YouTube videos, helped run Abo FC operations for Kings League MENA and now lead the
+          agency’s technology and AI work.
+        </p>
+        <p>
+          Before 8Flamez I was behind the camera: researching stories for Ahmad Aburob, running
+          content for KoussayBiz, packaging videos for Dr. Doug.
         </p>
         <p>
           Working inside those teams, I kept noticing where the tools ran out. So I started
           building them: first features for TAWA’s creator platform, now the technology at 8Flamez.
         </p>
         <p>
-          These days I’m Tech Lead at 8Flamez in Dubai. I’m from Tunisia, I speak three languages,
-          usually in the same sentence, and I’m a gamer.
+          I speak three languages, usually in the same sentence, and I’m a gamer.
         </p>
         <p>I still build things just to see if they’ll work. They end up in the Lab.</p>
       </>
@@ -156,26 +159,28 @@ const about = {
         previousRole: "Operations Manager",
         achievements: [
           <>
-            Lead technology across the company: the internal tools we run the agency on, and the
-            tech side of new ventures.
+            Lead technology and AI at the agency behind AboFlah: the systems the agency runs on and
+            the services it builds.
           </>,
           <>
-            Work on the product and technology behind the agency’s new ventures, including{" "}
-            <Link href="/work/klibbr">KLIBBR</Link>, a platform for the short-form video editors
-            behind creator content.
+            Own the service architecture and business logic for{" "}
+            <Link href="/work/klibbr">KLIBBR</Link>, our clipping service for brands: how a
+            campaign moves from the brief to the editor and back to the brand for approval.
           </>,
           <>
-            Mapped how work actually moves through the agency, from first lead to invoice, and
-            started turning it into one connected system (<Link href="/work/8flamez-os">8Flamez OS</Link>).
+            Mapped the journey from first inquiry to offboarding and defined how deals, clients,
+            creators and invoices relate to each other (<Link href="/work/8flamez-os">8Flamez OS</Link>).
+            The shared backend is in development.
           </>,
           <>
             Sit between technical, creative and business teams, and test where AI-assisted
             workflows genuinely save time.
           </>,
           <>
-            Before moving into tech, I ran operations for Kings League events: logistics,
-            schedules, travel and match-day coordination with organisers and production teams,
-            in very live, very unforgiving environments.
+            Before moving into tech, I worked on Abo FC operations for{" "}
+            <Link href="/work/kings-league-mena">Kings League MENA</Link>: match-day logistics and
+            production coordination with the league and our team, player and staff expense
+            follow-up, and sponsorship conversations with Tencent.
           </>,
         ],
         images: [
@@ -383,7 +388,9 @@ const blog = {
   path: "/blog",
   label: "Blog",
   title: "Writing about everything & nothing",
-  description: `Notes, breakdowns and personal observations from ${person.name}.`,
+  description: `${person.name} leads tech and AI at 8Flamez. Writing about the parts that don’t fit in a job title.`,
+  intro:
+    "I lead tech and AI at 8Flamez. This is where I write about the parts that don’t fit in a job title, like what a football team taught me about databases.",
   // Create new blog posts by adding a new .mdx file to src/app/blog/posts
 };
 
@@ -391,10 +398,25 @@ const work = {
   path: "/work",
   label: "Work",
   title: `Work – ${person.name}`,
-  description: `Products, platforms, web experiences and storytelling work by ${person.name}: from creator-economy software to research for some of the biggest YouTubers in the Arab world.`,
+  description: `${person.name} leads technology and AI at 8Flamez. Work in agency software, creator operations, clipping and YouTube.`,
   // Projects live in src/app/work/projects as .mdx files. See CONTENT_GUIDE.md.
   // Filter order. A filter only appears if at least one project uses it.
-  categories: ["Products & Platforms", "Creative Technology", "Storytelling", "Web Experiences"],
+  categories: ["Products & Platforms", "Creative Technology", "Operations", "Storytelling", "Web Experiences"],
+  // Year groups on /work. Each project picks one with `section:` in its frontmatter;
+  // the year is editorial, while the card keeps the project's real span.
+  sections: [
+    {
+      id: "2026",
+      title: "2026",
+      line: "Before deciding what to build, I followed a deal through the agency. The interesting part was where it changed hands.",
+    },
+    {
+      id: "2025",
+      title: "2025",
+      line: "I worked on both sides of the upload button. Sometimes that meant rewriting the opening line. Sometimes it meant building a tool for the person writing it.",
+    },
+    { id: "earlier", title: "Earlier work" },
+  ],
 };
 
 const lab = {
@@ -542,4 +564,20 @@ const gallery = {
   },
 };
 
-export { person, social, newsletter, home, about, blog, work, lab, gallery };
+// Featured credits, shown under the homepage intro and on /work. Five names, in
+// this order. These are credits for specific work, not a client list: creator IP,
+// agency leadership, team work and brand discussions are kept distinct. On the homepage
+// each one is a tile: `mark` is its logo and `tone` its colour (see .cr in home.css).
+// Tencent has no `mark` on purpose, so its credit doesn't read as an endorsement.
+const credits = {
+  title: "Brands, creators and teams I’ve worked with",
+  items: [
+    { name: "8Flamez", credit: "Tech Lead, technology and AI", href: "/work/8flamez-os", tone: "ink", mark: { src: "/images/companies/8Flamez-Text-Logo.webp", width: 640, height: 170, wordmark: true } },
+    { name: "AboFlah", credit: "Abo FC operations through 8Flamez", href: "/work/kings-league-mena", tone: "ink", mark: { src: "/images/companies/aboflah-logo.png", width: 916, height: 792 } },
+    { name: "Kings League", credit: "Team operations and production coordination for Abo FC", href: "/work/kings-league-mena", tone: "gold", mark: { src: "/images/companies/kings-league-king.png", width: 643, height: 1095 } },
+    { name: "Tencent", credit: "Promotion for their new game, Gangstar Mirage City", href: "/work/kings-league-mena#partnerships", tone: "ice" },
+    { name: "Ahmad Aburob", credit: "YouTube research and story development", href: "/work/aburob-yt", tone: "yellow", mark: { src: "/images/companies/aburob-logo.png", width: 520, height: 640 } },
+  ],
+};
+
+export { person, social, newsletter, home, about, blog, work, lab, gallery, credits };
